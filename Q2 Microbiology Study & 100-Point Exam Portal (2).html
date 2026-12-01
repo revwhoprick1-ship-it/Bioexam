@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q2 Microbiology Study &amp; 100-Point Exam Portal</title>
+<style>
+  :root {
+    --navy-950: #0b132b;
+    --navy-900: #111c44;
+    --navy-800: #1b2a5e;
+    --indigo-600: #4338ca;
+    --indigo-500: #4f46e5;
+    --indigo-100: #e0e7ff;
+    --indigo-50: #eef2ff;
+    --teal-700: #0f766e;
+    --teal-600: #0d9488;
+    --teal-50: #f0fdfa;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --emerald-700: #047857;
+    --emerald-600: #059669;
+    --emerald-100: #d1fae5;
+    --emerald-50: #ecfdf5;
+    --amber-700: #b45309;
+    --amber-600: #d97706;
+    --amber-100: #fef3c7;
+    --amber-50: #fffbeb;
+    --rose-700: #be123c;
+    --rose-600: #e11d48;
+    --rose-100: #ffe4e6;
+    --rose-50: #fff1f2;
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #e2e8f0;
+    color: var(--slate-800);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .hidden { display: none !important; }
+
+  /* Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(11, 19, 43, 0.28);
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0.7rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.7rem; }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--r-md);
+    background: linear-gradient(135deg, var(--indigo-500), var(--teal-600));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+  .brand-title { margin: 0; font-size: 1.02rem; font-weight: 800; line-height: 1.2; }
+  .brand-sub { margin: 0; font-size: 0.74rem; color: #cbd5e1; }
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px;
+    border-radius: var(--r-md);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.5rem 0.95rem;
+    border-radius: 7px;
+    cursor: pointer;
+    min-height: 38px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .nav-btn.active { background: var(--indigo-500); color: #fff; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.45); }
+
+  /* Main Wrapper & Panels */
+  .main-wrap {
+    flex: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 3rem;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Reusable Buttons & Cards */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border: none;
+    border-radius: var(--r-md);
+    padding: 0.55rem 1.05rem;
+    min-height: 38px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--indigo-600); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--indigo-500); }
+  .btn-dark { background: var(--navy-900); color: #fff; }
+  .btn-dark:hover:not(:disabled) { background: var(--navy-800); }
+  .btn-teal { background: var(--teal-600); color: #fff; }
+  .btn-teal:hover:not(:disabled) { background: var(--teal-700); }
+  .btn-amber { background: var(--amber-600); color: #fff; }
+  .btn-amber:hover:not(:disabled) { background: var(--amber-700); }
+  .btn-outline { background: #fff; color: var(--slate-700); border: 1px solid var(--slate-300); }
+  .btn-outline:hover:not(:disabled) { border-color: var(--indigo-500); color: var(--indigo-600); background: var(--indigo-50); }
+  .btn-sm { padding: 0.36rem 0.72rem; font-size: 0.78rem; min-height: 32px; border-radius: var(--r-sm); }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1.35rem;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--indigo-100);
+    color: var(--indigo-600);
+  }
+  .badge.teal { background: var(--teal-50); color: var(--teal-700); }
+  .badge.amber { background: var(--amber-100); color: var(--amber-700); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+  .select-in, .text-in, .area-in {
+    font-family: inherit;
+    font-size: 0.88rem;
+    color: var(--slate-900);
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-sm);
+    padding: 0.5rem 0.75rem;
+  }
+  .select-in:focus, .text-in:focus, .area-in:focus {
+    outline: none;
+    border-color: var(--indigo-500);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  }
+  .text-in { width: 100%; max-width: 460px; }
+  .area-in { width: 100%; min-height: 82px; resize: vertical; }
+
+  /* TAB 1: REVIEW (PDF-Style) */
+  .review-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .review-layout { display: flex; align-items: flex-start; gap: 1.4rem; }
+  .toc-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 82px;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1rem;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+  }
+  .toc-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate-500);
+    margin: 0 0 0.65rem 0;
+  }
+  .toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .toc-list a {
+    display: block;
+    text-decoration: none;
+    color: var(--slate-700);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.42rem 0.6rem;
+    border-radius: var(--r-sm);
+  }
+  .toc-list a:hover { background: var(--indigo-50); color: var(--indigo-600); }
+
+  .pdf-page {
+    flex: 1;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: 6px;
+    box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.16);
+    padding: 2.25rem 2.5rem;
+    max-width: 890px;
+    margin: 0 auto;
+  }
+  .pdf-doc-header { border-bottom: 4px solid var(--navy-900); padding-bottom: 0.9rem; margin-bottom: 1.6rem; }
+  .pdf-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; color: var(--navy-950); margin: 0.3rem 0; line-height: 1.25; }
+  .pdf-sub { margin: 0; font-size: 0.9rem; color: var(--slate-600); }
+  .pdf-section { scroll-margin-top: 86px; margin-bottom: 2.1rem; }
+  .pdf-section:last-child { margin-bottom: 0; }
+  .sec-head { border-left: 4px solid var(--indigo-600); padding-left: 0.8rem; margin-bottom: 0.9rem; }
+  .sec-tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-600); display: block; }
+  .sec-head h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.28rem; color: var(--navy-900); margin: 0.12rem 0 0 0; }
+  .pdf-page h3 { font-size: 0.98rem; color: var(--slate-900); margin: 1.05rem 0 0.45rem 0; }
+  .pdf-page p, .pdf-page li { font-size: 0.89rem; color: var(--slate-700); }
+  .pdf-page ul, .pdf-page ol { padding-left: 1.25rem; margin: 0.35rem 0 0.85rem 0; }
+  .pdf-page li { margin-bottom: 0.3rem; }
+  .callout {
+    background: var(--indigo-50);
+    border-left: 4px solid var(--indigo-600);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    padding: 0.8rem 1rem;
+    margin: 0.9rem 0;
+    font-size: 0.87rem;
+    color: var(--slate-800);
+  }
+  .callout.teal { background: var(--teal-50); border-left-color: var(--teal-600); }
+  .callout.amber { background: var(--amber-50); border-left-color: var(--amber-600); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin: 0.8rem 0; }
+  .mini-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--r-md); padding: 0.85rem 0.95rem; }
+  .mini-box h4 { margin: 0 0 0.35rem 0; font-size: 0.9rem; color: var(--navy-900); }
+  .table-wrap { overflow-x: auto; margin: 0.85rem 0 1.1rem; border: 1px solid var(--slate-300); border-radius: var(--r-sm); }
+  table.study-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 560px; }
+  table.study-table th { background: var(--navy-900); color: #fff; text-align: left; padding: 0.6rem 0.7rem; border: 1px solid var(--navy-900); }
+  table.study-table td { padding: 0.55rem 0.7rem; border: 1px solid var(--slate-300); vertical-align: top; }
+  table.study-table tbody tr:nth-child(even) { background: var(--slate-50); }
+  figure.svg-fig { margin: 1.1rem 0; padding: 0.8rem; background: var(--slate-50); border: 1px solid var(--slate-300); border-radius: var(--r-md); }
+  figure.svg-fig svg { width: 100%; height: auto; display: block; background: #fff; border-radius: 5px; }
+  figure.svg-fig figcaption { margin-top: 0.55rem; font-size: 0.79rem; color: var(--slate-600); }
+
+  /* TAB 2 & 3: EXAM & QUIZ */
+  .header-banner {
+    background: linear-gradient(135deg, #fff, var(--slate-50));
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+  .sticky-progress {
+    position: sticky;
+    top: 64px;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-md);
+    padding: 0.7rem 1rem;
+    margin-bottom: 1.15rem;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  }
+  .progress-track { width: 100%; height: 8px; background: var(--slate-200); border-radius: 999px; overflow: hidden; margin-top: 0.45rem; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--indigo-600), var(--teal-600)); transition: width 0.2s ease; }
+  .timer-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; font-weight: 800; padding: 0.22rem 0.6rem; border-radius: 6px; background: var(--navy-900); color: #fff; }
+  .timer-pill.warn { background: var(--rose-600); }
+
+  .part-card {
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1.35rem;
+    margin-bottom: 1.35rem;
+    scroll-margin-top: 150px;
+  }
+  .part-head { border-bottom: 2px solid var(--slate-200); padding-bottom: 0.65rem; margin-bottom: 1.1rem; }
+  .part-head h3 { margin: 0.25rem 0 0.15rem; font-size: 1.12rem; color: var(--navy-900); }
+  .part-head p { margin: 0; font-size: 0.82rem; color: var(--slate-600); }
+
+  .q-card {
+    border: 1px solid var(--slate-200);
+    background: var(--slate-50);
+    border-radius: var(--r-md);
+    padding: 0.95rem 1.05rem;
+    margin-bottom: 0.9rem;
+  }
+  .q-card.correct { border-color: var(--emerald-600); background: var(--emerald-50); }
+  .q-card.incorrect { border-color: var(--rose-600); background: var(--rose-50); }
+  .q-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.7rem; margin-bottom: 0.65rem; }
+  .q-text { margin: 0; font-size: 0.91rem; font-weight: 700; color: var(--slate-900); }
+  .q-tag { font-size: 0.7rem; font-weight: 700; padding: 0.18rem 0.5rem; border-radius: 5px; background: var(--slate-200); color: var(--slate-700); white-space: nowrap; flex-shrink: 0; }
+
+  .opt-list { display: flex; flex-direction: column; gap: 0.4rem; }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    text-align: left;
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-sm);
+    font-family: inherit;
+    font-size: 0.86rem;
+    color: var(--slate-800);
+    cursor: pointer;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--indigo-500); background: var(--indigo-50); }
+  .opt-btn.selected { border-color: var(--indigo-600); background: var(--indigo-50); font-weight: 700; box-shadow: 0 0 0 1px var(--indigo-600); }
+  .opt-btn.ans-ok { border-color: var(--emerald-600); background: var(--emerald-100); color: #064e3b; font-weight: 700; }
+  .opt-btn.ans-bad { border-color: var(--rose-600); background: var(--rose-100); color: #881337; }
+  .odd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+
+  .fb-box {
+    margin-top: 0.7rem;
+    padding: 0.7rem 0.85rem;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-sm);
+    font-size: 0.82rem;
+    color: var(--slate-700);
+  }
+  .sr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--slate-200); }
+  .sr-pt { border: 1px solid var(--slate-300); background: #fff; color: var(--slate-700); font-weight: 700; font-size: 0.76rem; padding: 0.3rem 0.6rem; border-radius: 6px; cursor: pointer; }
+  .sr-pt.active { background: var(--indigo-600); color: #fff; border-color: var(--indigo-600); }
+
+  /* Results & Mastery Chart */
+  .results-box {
+    background: #fff;
+    border: 2px solid var(--indigo-600);
+    border-radius: var(--r-lg);
+    padding: 1.35rem;
+    margin-bottom: 1.35rem;
+    box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.12);
+  }
+  .score-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; margin: 1rem 0 1.2rem; }
+  .score-tile { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--r-md); padding: 0.75rem; text-align: center; }
+  .score-tile .lbl { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--slate-500); }
+  .score-tile .val { font-size: 1.12rem; font-weight: 800; color: var(--navy-900); margin-top: 0.2rem; }
+  .mastery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; margin-top: 0.7rem; }
+  .m-card { padding: 0.65rem 0.75rem; border-radius: var(--r-sm); border: 1px solid var(--slate-200); background: var(--slate-50); font-size: 0.78rem; }
+  .m-bar-bg { height: 7px; background: var(--slate-200); border-radius: 999px; overflow: hidden; margin-top: 0.35rem; }
+  .m-bar-fill { height: 100%; border-radius: 999px; }
+
+  /* Quiz Filters */
+  .quiz-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1.15rem;
+    margin-bottom: 1.15rem;
+  }
+  .f-lbl { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-500); margin-bottom: 0.45rem; }
+  .chk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; font-size: 0.82rem; font-weight: 600; }
+  .chk-grid label { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+
+  /* TAB 4: VIDEO GUIDES */
+  .vid-top-bar { background: #fff; border: 1px solid var(--slate-300); border-radius: var(--r-lg); padding: 1rem 1.2rem; margin-bottom: 1.15rem; }
+  .mod-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+  .pill-btn {
+    border: 1px solid var(--slate-300);
+    background: var(--slate-50);
+    color: var(--slate-700);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .pill-btn:hover { border-color: var(--indigo-500); color: var(--indigo-600); background: var(--indigo-50); }
+  .pill-btn.active { background: var(--indigo-600); color: #fff; border-color: var(--indigo-600); }
+  .vid-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.2rem; align-items: start; }
+  .vid-left { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 1rem; }
+  .player-box { position: relative; width: 100%; padding-top: 56.25%; background: var(--navy-950); border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--slate-300); }
+  .player-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .playlist-scroll { max-height: 740px; overflow-y: auto; padding-right: 4px; }
+  .pl-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.68rem 0.8rem;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--r-sm);
+    background: var(--slate-50);
+    margin-bottom: 0.45rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pl-item:hover { border-color: var(--indigo-500); background: var(--indigo-50); }
+  .pl-item.active { border-color: var(--indigo-600); background: var(--indigo-100); box-shadow: 0 0 0 1px var(--indigo-600); }
+  .pl-item.watched { border-left: 4px solid var(--emerald-600); }
+  .pl-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--slate-200);
+    color: var(--navy-900);
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pl-item.active .pl-num { background: var(--indigo-600); color: #fff; }
+  .pl-item.watched .pl-num { background: var(--emerald-600); color: #fff; }
+  .pl-title { font-size: 0.83rem; font-weight: 700; color: var(--slate-900); line-height: 1.3; }
+  .pl-meta { font-size: 0.72rem; color: var(--slate-600); margin-top: 2px; }
+  .toast { font-size: 0.78rem; font-weight: 700; color: var(--emerald-700); }
+
+  footer.site-footer {
+    background: #fff;
+    border-top: 1px solid var(--slate-300);
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.79rem;
+    color: var(--slate-500);
+  }
+
+  @media (max-width: 960px) {
+    .toc-sidebar { display: none; }
+    .pdf-page { padding: 1.4rem 1.15rem; }
+    .score-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mastery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quiz-filters { grid-template-columns: 1fr; }
+    .vid-layout { grid-template-columns: 1fr; }
+    .vid-left { position: static; }
+    .playlist-scroll { max-height: 440px; }
+  }
+  @media (max-width: 640px) {
+    .grid-2, .odd-grid, .mastery-grid { grid-template-columns: 1fr; }
+    .topbar-inner { justify-content: center; }
+    .pdf-title { font-size: 1.4rem; }
+  }
+  @media print {
+    body { background: #fff !important; }
+    .topbar, .review-toolbar, .toc-sidebar, .site-footer, #panel-exam, #panel-quiz, #panel-videos { display: none !important; }
+    #panel-review { display: block !important; }
+    .main-wrap { padding: 0 !important; max-width: 100% !important; }
+    .pdf-page { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+    figure.svg-fig, table.study-table, tr, .callout { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">Q2</div>
+      <div>
+        <h1 class="brand-title">Q2 Microbiology Study &amp; 100-Point Exam Portal</h1>
+        <p class="brand-sub">Lessons 7.1&ndash;9.4 &bull; PDF Reviewer, 105-Item Bank &amp; 29 Video Study Guides</p>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="main-nav" role="tablist" aria-label="Portal Navigation">
+      <button type="button" class="nav-btn active" data-tab="review" role="tab" aria-selected="true">Review</button>
+      <button type="button" class="nav-btn" data-tab="exam" role="tab" aria-selected="false">Exam</button>
+      <button type="button" class="nav-btn" data-tab="quiz" role="tab" aria-selected="false">Quiz</button>
+      <button type="button" class="nav-btn" data-tab="videos" role="tab" aria-selected="false">Video Guides</button>
+    </nav>
+  </div>
+</header>
+
+<main class="main-wrap">
+
+  <!-- =================================================================== -->
+  <!-- TAB 1: REVIEW (PDF-STYLE STUDY GUIDE)                               -->
+  <!-- =================================================================== -->
+  <section id="panel-review" class="tab-panel active">
+    <div class="review-toolbar">
+      <div class="row">
+        <label for="toc-select" style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--slate-600);">Jump to Pointer:</label>
+        <select id="toc-select" class="select-in">
+          <option value="p1">1. Lesson 7.2 (7 Parts): Bacteria vs. Archaea</option>
+          <option value="p2">2. Microscopy &amp; Staining Techniques</option>
+          <option value="p3">3. Archaea &amp; Extremophiles</option>
+          <option value="p4">4. Hay Infusion Assay &amp; Succession</option>
+          <option value="p5">5. Antibiotic Resistance &amp; HGT</option>
+          <option value="p6">6. The Three Domains of Life</option>
+          <option value="p7">7. Endosymbiotic Theory</option>
+          <option value="p8">8. Ecological &amp; Practical Importance</option>
+          <option value="p9">9. Classification &amp; Comparative Taxa</option>
+        </select>
+      </div>
+      <button type="button" id="btn-print-pdf" class="btn btn-dark">Print / Save as PDF</button>
+    </div>
+
+    <div class="review-layout">
+      <aside class="toc-sidebar" aria-label="Table of Contents">
+        <h2 class="toc-title">Exam Pointers (7.1&ndash;9.4)</h2>
+        <ul class="toc-list">
+          <li><a href="#p1">1. Lesson 7.2: Bacteria vs. Archaea</a></li>
+          <li><a href="#p2">2. Microscopy &amp; Staining</a></li>
+          <li><a href="#p3">3. Archaea &amp; Extremophiles</a></li>
+          <li><a href="#p4">4. Hay Infusion Assay</a></li>
+          <li><a href="#p5">5. Antibiotic Resistance</a></li>
+          <li><a href="#p6">6. Three Domains of Life</a></li>
+          <li><a href="#p7">7. Endosymbiotic Theory</a></li>
+          <li><a href="#p8">8. Microbial Importance</a></li>
+          <li><a href="#p9">9. Classification &amp; Taxa</a></li>
+        </ul>
+      </aside>
+
+      <article class="pdf-page">
+        <header class="pdf-doc-header">
+          <span class="badge">Quarter 2 Comprehensive Reviewer &bull; Lessons 7.1&ndash;9.4</span>
+          <h1 class="pdf-title">Microbiology, Prokaryotic Architecture, Ecology &amp; Diversity</h1>
+          <p class="pdf-sub">Complete study guide covering all 9 exam pointers, all 7 structural and functional parts of Lesson 7.2, and 8 annotated vector diagrams.</p>
+        </header>
+
+        <!-- POINTER 1 -->
+        <section id="p1" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Pointer 1 &bull; Lessons 7.1&ndash;9.4 &amp; Lesson 7.2 (7 Parts)</span>
+            <h2>Archaeal vs. Bacterial Cells: Structural &amp; Functional Differences</h2>
+          </div>
+          <p>Both <strong>Bacteria</strong> and <strong>Archaea</strong> are prokaryotes lacking a membrane-bound nucleus and membrane-enclosed organelles, yet they differ fundamentally across seven core cellular systems:</p>
+          <div class="table-wrap">
+            <table class="study-table">
+              <thead>
+                <tr><th style="width:21%;">Lesson 7.2 Part</th><th style="width:39.5%;">Bacteria</th><th style="width:39.5%;">Archaea</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1. Cell Wall</strong></td><td>Contains <strong>peptidoglycan (murein)</strong>: alternating NAG and NAM linked by &beta;-1,4 glycosidic bonds and D-amino acid cross-bridges. Sensitive to lysozyme and penicillin.</td><td><strong>No peptidoglycan.</strong> Uses <strong>pseudopeptidoglycan (pseudomurein)</strong> (NAG + NAT linked by &beta;-1,3 bonds &amp; L-amino acids), crystalline protein <strong>S-layers</strong>, or polysaccharides. Resistant to lysozyme and penicillin.</td></tr>
+                <tr><td><strong>2. Membrane Lipids</strong></td><td>Unbranched fatty acids linked to D-glycerol via <strong>ester bonds</strong>; forms a separable <strong>phospholipid bilayer</strong>.</td><td>Branched <strong>isoprene (phytanyl)</strong> chains linked to L-glycerol via <strong>ether bonds</strong>; forms bilayers or covalent <strong>tetraether monolayers</strong> resistant to heat and acid.</td></tr>
+                <tr><td><strong>3. Ribosomes &amp; Translation</strong></td><td><strong>70S ribosomes</strong>; initiates with <strong>formylmethionine (fMet)</strong>; sensitive to streptomycin, chloramphenicol, tetracycline.</td><td><strong>70S ribosomes</strong> structurally closer to eukaryotic 80S; initiates with unmodified <strong>methionine (Met)</strong>; resistant to bacterial antibiotics.</td></tr>
+                <tr><td><strong>4. RNA Polymerase</strong></td><td>Single simple <strong>4-subunit RNAP</strong> + sigma (&sigma;) factor recognizing &minus;10/&minus;35 promoters; inhibited by rifampicin.</td><td>Complex <strong>10&ndash;14 subunit RNAP</strong> resembling eukaryotic Pol II; uses <strong>TATA-binding protein (TBP)</strong> and TFB; resistant to rifampicin.</td></tr>
+                <tr><td><strong>5. Histones &amp; Introns</strong></td><td>Circular DNA compacted by nucleoid-associated proteins (HU/IHF); <strong>no true histones</strong>; introns very rare.</td><td>Circular DNA wrapped around <strong>true archaeal histones</strong>; <strong>introns present</strong> in some tRNA and rRNA genes; multiple replication origins.</td></tr>
+                <tr><td><strong>6. Motility (Flagella vs. Archaella)</strong></td><td><strong>Bacterial flagellum:</strong> hollow filament of flagellin, grows at the <strong>tip</strong>, powered by <strong>proton motive force (H<sup>+</sup>)</strong>.</td><td><strong>Archaellum:</strong> solid filament of archaellin (homologous to Type IV pili), grows at the <strong>base</strong>, powered directly by <strong>ATP hydrolysis</strong>.</td></tr>
+                <tr><td><strong>7. Metabolism</strong></td><td>Chlorophyll-based oxygenic (Cyanobacteria) &amp; anoxygenic photosynthesis; classic glycolysis; nitrogen fixation.</td><td><strong>Methanogenesis</strong> (exclusive to Archaea, uses Coenzyme M &amp; F<sub>420</sub>); retinal-based <strong>bacteriorhodopsin</strong> phototrophy in haloarchaea.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 225" role="img" aria-label="Archaeal vs Bacterial Membrane and Cell Envelope">
+              <rect x="0" y="0" width="760" height="225" fill="#fff"/>
+              <rect x="12" y="10" width="356" height="205" rx="8" fill="#f8fafc" stroke="#1b2a5e" stroke-width="1.6"/>
+              <text x="190" y="30" font-size="12" font-weight="bold" fill="#1b2a5e" text-anchor="middle">BACTERIA: Peptidoglycan + Ester Bilayer</text>
+              <rect x="28" y="40" width="324" height="28" rx="4" fill="#e0e7ff" stroke="#4338ca"/>
+              <text x="190" y="58" font-size="10.5" font-weight="bold" fill="#312e81" text-anchor="middle">Peptidoglycan (NAG + NAM, &beta;-1,4, D-amino acids)</text>
+              <g fill="#4f46e5"><circle cx="65" cy="94" r="8"/><circle cx="115" cy="94" r="8"/><circle cx="165" cy="94" r="8"/><circle cx="215" cy="94" r="8"/><circle cx="265" cy="94" r="8"/><circle cx="315" cy="94" r="8"/></g>
+              <g stroke="#334155" stroke-width="2.2"><line x1="61" y1="102" x2="61" y2="128"/><line x1="69" y1="102" x2="69" y2="128"/><line x1="111" y1="102" x2="111" y2="128"/><line x1="119" y1="102" x2="119" y2="128"/><line x1="161" y1="102" x2="161" y2="128"/><line x1="169" y1="102" x2="169" y2="128"/><line x1="211" y1="102" x2="211" y2="128"/><line x1="219" y1="102" x2="219" y2="128"/><line x1="261" y1="102" x2="261" y2="128"/><line x1="269" y1="102" x2="269" y2="128"/><line x1="311" y1="102" x2="311" y2="128"/><line x1="319" y1="102" x2="319" y2="128"/></g>
+              <line x1="45" y1="132" x2="335" y2="132" stroke="#94a3b8" stroke-dasharray="4 3"/>
+              <g stroke="#334155" stroke-width="2.2"><line x1="61" y1="136" x2="61" y2="162"/><line x1="69" y1="136" x2="69" y2="162"/><line x1="111" y1="136" x2="111" y2="162"/><line x1="119" y1="136" x2="119" y2="162"/><line x1="161" y1="136" x2="161" y2="162"/><line x1="169" y1="136" x2="169" y2="162"/><line x1="211" y1="136" x2="211" y2="162"/><line x1="219" y1="136" x2="219" y2="162"/><line x1="261" y1="136" x2="261" y2="162"/><line x1="269" y1="136" x2="269" y2="162"/><line x1="311" y1="136" x2="311" y2="162"/><line x1="319" y1="136" x2="319" y2="162"/></g>
+              <g fill="#4f46e5"><circle cx="65" cy="170" r="8"/><circle cx="115" cy="170" r="8"/><circle cx="165" cy="170" r="8"/><circle cx="215" cy="170" r="8"/><circle cx="265" cy="170" r="8"/><circle cx="315" cy="170" r="8"/></g>
+              <text x="190" y="198" font-size="10.2" font-weight="bold" fill="#475569" text-anchor="middle">Ester Bonds &bull; Unbranched Fatty Acids &bull; Separable Bilayer</text>
+              <rect x="392" y="10" width="356" height="205" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+              <text x="570" y="30" font-size="12" font-weight="bold" fill="#9a3412" text-anchor="middle">ARCHAEA: S-Layer/Pseudomurein + Ether Monolayer</text>
+              <rect x="408" y="40" width="324" height="28" rx="4" fill="#ffedd5" stroke="#ea580c"/>
+              <text x="570" y="58" font-size="10.5" font-weight="bold" fill="#7c2d12" text-anchor="middle">Pseudopeptidoglycan (NAG+NAT, &beta;-1,3) or S-Layer</text>
+              <g fill="#ea580c"><circle cx="445" cy="94" r="8"/><circle cx="495" cy="94" r="8"/><circle cx="545" cy="94" r="8"/><circle cx="595" cy="94" r="8"/><circle cx="645" cy="94" r="8"/><circle cx="695" cy="94" r="8"/></g>
+              <g stroke="#7c2d12" stroke-width="2.2"><line x1="441" y1="102" x2="441" y2="162"/><line x1="449" y1="102" x2="449" y2="162"/><line x1="491" y1="102" x2="491" y2="162"/><line x1="499" y1="102" x2="499" y2="162"/><line x1="541" y1="102" x2="541" y2="162"/><line x1="549" y1="102" x2="549" y2="162"/><line x1="591" y1="102" x2="591" y2="162"/><line x1="599" y1="102" x2="599" y2="162"/><line x1="641" y1="102" x2="641" y2="162"/><line x1="649" y1="102" x2="649" y2="162"/><line x1="691" y1="102" x2="691" y2="162"/><line x1="699" y1="102" x2="699" y2="162"/></g>
+              <g stroke="#9a3412" stroke-width="1.8"><line x1="441" y1="118" x2="434" y2="114"/><line x1="449" y1="144" x2="456" y2="140"/><line x1="491" y1="118" x2="484" y2="114"/><line x1="499" y1="144" x2="506" y2="140"/><line x1="541" y1="118" x2="534" y2="114"/><line x1="549" y1="144" x2="556" y2="140"/><line x1="591" y1="118" x2="584" y2="114"/><line x1="599" y1="144" x2="606" y2="140"/><line x1="641" y1="118" x2="634" y2="114"/><line x1="649" y1="144" x2="656" y2="140"/><line x1="691" y1="118" x2="684" y2="114"/><line x1="699" y1="144" x2="706" y2="140"/></g>
+              <g fill="#ea580c"><circle cx="445" cy="170" r="8"/><circle cx="495" cy="170" r="8"/><circle cx="545" cy="170" r="8"/><circle cx="595" cy="170" r="8"/><circle cx="645" cy="170" r="8"/><circle cx="695" cy="170" r="8"/></g>
+              <text x="570" y="198" font-size="10.2" font-weight="bold" fill="#7c2d12" text-anchor="middle">Ether Bonds &bull; Branched Phytanyl &bull; Heat-Proof Monolayer</text>
+            </svg>
+            <figcaption><strong>Diagram 1:</strong> Bacterial peptidoglycan envelope and ester-linked phospholipid bilayer versus archaeal S-layer/pseudomurein and ether-linked tetraether monolayer.</figcaption>
+          </figure>
+        </section>
+
+        <!-- POINTER 2 -->
+        <section id="p2" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Pointer 2 &bull; Laboratory Diagnostics</span>
+            <h2>Microscopy &amp; Staining Techniques</h2>
+          </div>
+          <div class="grid-2">
+            <div class="mini-box">
+              <h4>1. Smear Preparation &amp; Heat Fixing</h4>
+              <ul>
+                <li>Spread a thin film of liquid culture (or emulsify a colony in a drop of water) on a clean glass slide.</li>
+                <li><strong>Air-dry completely</strong> before heating (heating a wet smear boils water and lyses cells).</li>
+                <li><strong>Heat-fix</strong> swiftly through a flame 2&ndash;3 times to kill cells, coagulate proteins so they adhere to the glass, and preserve morphology.</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>2. Simple Staining</h4>
+              <ul>
+                <li><strong>Basic (cationic) dyes</strong> (<em>methylene blue, crystal violet, safranin</em>) carry a positive charge that binds negatively charged cell surfaces directly.</li>
+                <li><strong>Acidic (anionic) dyes</strong> (<em>nigrosin, India ink</em>) stain the background (negative staining).</li>
+                <li>Reveals cell <strong>shape</strong> (cocci, bacilli, spirilla), size, and <strong>arrangement</strong> (diplo-, strepto-, staphylo-).</li>
+              </ul>
+            </div>
+          </div>
+          <h3>3. Gram Staining (Differential Cell Wall Assay)</h3>
+          <p><strong>Gram-positive</strong> bacteria have a thick peptidoglycan layer + teichoic acids (stain <strong>purple</strong>); <strong>Gram-negative</strong> bacteria have a thin peptidoglycan layer + an outer <strong>lipopolysaccharide (LPS)</strong> membrane (stain <strong>pink/red</strong>). Over-decolorizing makes Gram+ cells falsely pink; under-decolorizing leaves Gram&minus; cells falsely purple.</p>
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 185" role="img" aria-label="4-Step Gram Staining Flowchart">
+              <rect x="0" y="0" width="760" height="185" fill="#fff"/>
+              <rect x="10" y="10" width="168" height="164" rx="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/>
+              <text x="94" y="30" font-size="11.5" font-weight="bold" fill="#6b21a8" text-anchor="middle">1. Primary Stain</text>
+              <text x="94" y="46" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">Crystal Violet (60 s)</text>
+              <circle cx="64" cy="80" r="14" fill="#7e22ce"/><rect x="104" y="68" width="36" height="22" rx="8" fill="#7e22ce"/>
+              <text x="94" y="120" font-size="10" fill="#334155" text-anchor="middle">Stains ALL cells</text>
+              <text x="94" y="135" font-size="10" font-weight="bold" fill="#6b21a8" text-anchor="middle">purple initially.</text>
+              <polygon points="196,92 186,86 186,98" fill="#475569"/>
+              <rect x="200" y="10" width="168" height="164" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+              <text x="284" y="30" font-size="11.5" font-weight="bold" fill="#92400e" text-anchor="middle">2. Mordant</text>
+              <text x="284" y="46" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">Gram's Iodine (60 s)</text>
+              <circle cx="254" cy="80" r="14" fill="#4c1d95"/><rect x="294" y="68" width="36" height="22" rx="8" fill="#4c1d95"/>
+              <text x="284" y="120" font-size="10" fill="#334155" text-anchor="middle">Forms bulky insoluble</text>
+              <text x="284" y="135" font-size="10" font-weight="bold" fill="#92400e" text-anchor="middle">CV&ndash;Iodine complex.</text>
+              <polygon points="386,92 376,86 376,98" fill="#475569"/>
+              <rect x="390" y="10" width="168" height="164" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+              <text x="474" y="30" font-size="11.5" font-weight="bold" fill="#1e293b" text-anchor="middle">3. Decolorizer</text>
+              <text x="474" y="46" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">95% Ethanol (10&ndash;15 s)</text>
+              <circle cx="444" cy="80" r="14" fill="#4c1d95"/><rect x="484" y="68" width="36" height="22" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+              <text x="474" y="120" font-size="10" fill="#334155" text-anchor="middle">G+: shrinks thick wall</text>
+              <text x="474" y="135" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">G&minus;: dissolves LPS (clear)</text>
+              <polygon points="576,92 566,86 566,98" fill="#475569"/>
+              <rect x="580" y="10" width="170" height="164" rx="8" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+              <text x="665" y="30" font-size="11.5" font-weight="bold" fill="#9f1239" text-anchor="middle">4. Counterstain</text>
+              <text x="665" y="46" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">Safranin (45&ndash;60 s)</text>
+              <circle cx="635" cy="80" r="14" fill="#4c1d95"/><rect x="675" y="68" width="36" height="22" rx="8" fill="#e11d48"/>
+              <text x="665" y="120" font-size="10" font-weight="bold" fill="#4c1d95" text-anchor="middle">Gram+: Purple/Violet</text>
+              <text x="665" y="135" font-size="10" font-weight="bold" fill="#be123c" text-anchor="middle">Gram&minus;: Pink / Red</text>
+            </svg>
+            <figcaption><strong>Diagram 2:</strong> 4-Step Gram staining sequence showing how thick peptidoglycan traps CV&ndash;I while alcohol dissolves the Gram-negative outer LPS membrane.</figcaption>
+          </figure>
+        </section>
+
+        <!-- POINTER 3 -->
+        <section id="p3" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Pointer 3 &bull; Physiological Ecology</span>
+            <h2>Archaea &amp; Extremophiles: Functional Adaptations</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="study-table">
+              <thead>
+                <tr><th style="width:20%;">Extreme Stress</th><th style="width:23%;">Groups &amp; Genera</th><th style="width:57%;">Functional Adaptations</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Temperature</strong><br>(Psychrophiles &lt;15 &deg;C;<br>Hyperthermophiles &gt;80 &deg;C)</td><td><em>Pyrolobus, Pyrococcus, Sulfolobus</em> (hot); <em>Methanogenium</em> (cold)</td><td><strong>Heat:</strong> Covalent tetraether lipid monolayers prevent melting; <strong>reverse DNA gyrase</strong> adds positive supercoils; dense salt bridges &amp; thermosome chaperonins stabilize proteins.<br><strong>Cold:</strong> Unsaturated/short branched lipids preserve fluidity; antifreeze proteins; flexible cold-active enzymes.</td></tr>
+                <tr><td><strong>pH</strong><br>(Acidophiles &lt;pH 3;<br>Alkaliphiles &gt;pH 10)</td><td><em>Picrophilus, Ferroplasma</em> (acid); <em>Natronobacterium</em> (alkali)</td><td><strong>Acidophiles:</strong> Cyclopentane-ring tetraether membranes block passive H<sup>+</sup> entry; active proton-efflux pumps &amp; inside-positive membrane potential keep cytoplasm near pH 6.5.<br><strong>Alkaliphiles:</strong> Na<sup>+</sup>/H<sup>+</sup> antiporters pump H<sup>+</sup> inward.</td></tr>
+                <tr><td><strong>Osmotic Pressure</strong><br>(Halophiles &gt;2.5 M NaCl)</td><td><em>Halobacterium salinarum, Haloferax</em></td><td><strong>Salt-In Strategy:</strong> Accumulate molar intracellular <strong>K<sup>+</sup></strong> + acidic surface proteins (rich in Asp/Glu) that bind hydration shells; others use organic compatible solutes (<em>ectoine, glycine betaine</em>) + light-driven <em>bacteriorhodopsin</em>.</td></tr>
+                <tr><td><strong>Anoxic Carbon</strong><br>(Methanogens)</td><td><em>Methanobacterium, Methanosarcina</em></td><td>Strict anaerobes reducing CO<sub>2</sub> with H<sub>2</sub> to produce <strong>methane (CH<sub>4</sub>)</strong> using unique cofactors (Coenzyme M, Factor F<sub>420</sub>) in wetlands, landfills, and ruminant guts.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 150" role="img" aria-label="Extremophile Functional Adaptation Matrix">
+              <rect x="0" y="0" width="760" height="150" fill="#fff"/>
+              <rect x="10" y="10" width="178" height="130" rx="7" fill="#fef2f2" stroke="#dc2626"/>
+              <text x="99" y="29" font-size="10.5" font-weight="bold" fill="#991b1b" text-anchor="middle">THERMOPHILES (&gt;80&deg;C)</text>
+              <text x="18" y="49" font-size="9.2" fill="#1e293b">&bull; Tetraether monolayers</text>
+              <text x="18" y="66" font-size="9.2" fill="#1e293b">&bull; Reverse DNA gyrase</text>
+              <text x="18" y="83" font-size="9.2" fill="#1e293b">&bull; Salt bridges/thermosomes</text>
+              <text x="18" y="105" font-size="9" font-weight="bold" fill="#991b1b">Cold (&lt;15&deg;C): unsaturated</text>
+              <text x="18" y="118" font-size="9" font-weight="bold" fill="#991b1b">lipids + antifreeze</text>
+              <rect x="198" y="10" width="178" height="130" rx="7" fill="#f0fdf4" stroke="#16a34a"/>
+              <text x="287" y="29" font-size="10.5" font-weight="bold" fill="#166534" text-anchor="middle">ACIDOPHILES (&lt;pH 3)</text>
+              <text x="206" y="49" font-size="9.2" fill="#1e293b">&bull; Cyclopentane H&#x207A; barrier</text>
+              <text x="206" y="66" font-size="9.2" fill="#1e293b">&bull; Active H&#x207A; efflux pumps</text>
+              <text x="206" y="83" font-size="9.2" fill="#1e293b">&bull; Inside-positive charge</text>
+              <text x="206" y="112" font-size="9" font-weight="bold" fill="#166534">Keeps cytoplasm ~pH 6.5</text>
+              <rect x="386" y="10" width="178" height="130" rx="7" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="475" y="29" font-size="10.5" font-weight="bold" fill="#1e40af" text-anchor="middle">HALOPHILES (&gt;2.5M NaCl)</text>
+              <text x="394" y="49" font-size="9.2" fill="#1e293b">&bull; Molar K&#x207A; accumulation</text>
+              <text x="394" y="66" font-size="9.2" fill="#1e293b">&bull; Acidic Asp/Glu proteins</text>
+              <text x="394" y="83" font-size="9.2" fill="#1e293b">&bull; Ectoine / glycine betaine</text>
+              <text x="394" y="112" font-size="9" font-weight="bold" fill="#1e40af">Prevents osmotic water loss</text>
+              <rect x="574" y="10" width="176" height="130" rx="7" fill="#f3e8ff" stroke="#7e22ce"/>
+              <text x="662" y="29" font-size="10.5" font-weight="bold" fill="#6b21a8" text-anchor="middle">METHANOGENS</text>
+              <text x="582" y="49" font-size="9.2" fill="#1e293b">&bull; Strict anaerobes</text>
+              <text x="582" y="66" font-size="9.2" fill="#1e293b">&bull; CO&#x2082; + 4H&#x2082; &rarr; CH&#x2084; + 2H&#x2082;O</text>
+              <text x="582" y="83" font-size="9.2" fill="#1e293b">&bull; Coenzyme M &amp; Factor F420</text>
+              <text x="582" y="112" font-size="9" font-weight="bold" fill="#6b21a8">Wetlands, guts &amp; biogas</text>
+            </svg>
+            <figcaption><strong>Diagram 3:</strong> Functional adaptation matrix organizing archaeal survival strategies across temperature, pH, osmotic pressure, and anoxic methanogenesis.</figcaption>
+          </figure>
+        </section>
+
+        <!-- POINTER 4 -->
+        <section id="p4" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Pointer 4 &bull; Microbial Ecology</span>
+            <h2>Hay Infusion Assay: Gradients, Succession &amp; Population Dynamics</h2>
+          </div>
+          <p>Boiling dried hay in pond water leaches dissolved organic nutrients; inoculating the cooled jar with pond water/soil initiates a predictable <strong>ecological succession</strong> driven by nutrient depletion, grazing, and vertical <strong>O<sub>2</sub>/light gradients</strong>:</p>
+          <ul>
+            <li><strong>Succession Waves:</strong> (1) <em>Heterotrophic Bacteria</em> bloom first (Days 1&ndash;3), consuming sugars and dropping bottom O<sub>2</sub>/pH &rarr; (2) <em>Small Flagellates</em> graze bacteria (Days 4&ndash;6) &rarr; (3) <em>Ciliates</em> (<em>Paramecium, Vorticella</em>) dominate (Days 7&ndash;12) &rarr; (4) <em>Amoebae, Rotifers &amp; Phototrophs</em> (<em>Euglena</em>, diatoms) stabilize once water clears and minerals recycle (Days 14+).</li>
+            <li><strong>Spatial Zonation:</strong> Surface pellicle (high O<sub>2</sub>, high light) supports aerobes &amp; <em>Euglena</em>; mid-water hosts free-swimming ciliates; anoxic bottom detritus hosts anaerobes &amp; benthic <em>Amoeba</em>.</li>
+          </ul>
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 195" role="img" aria-label="Hay Infusion Succession and Gradient Curve">
+              <rect x="0" y="0" width="760" height="195" fill="#fff"/>
+              <rect x="10" y="10" width="468" height="175" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="244" y="29" font-size="11" font-weight="bold" fill="#1b2a5e" text-anchor="middle">ECOLOGICAL SUCCESSION (TIME VS. ABUNDANCE)</text>
+              <line x1="48" y1="154" x2="458" y2="154" stroke="#334155" stroke-width="1.6"/>
+              <line x1="48" y1="42" x2="48" y2="154" stroke="#334155" stroke-width="1.6"/>
+              <text x="20" y="98" font-size="9.5" font-weight="bold" fill="#334155" text-anchor="middle" transform="rotate(-90 20 98)">Abundance</text>
+              <text x="253" y="174" font-size="9.5" font-weight="bold" fill="#334155" text-anchor="middle">Time (Days 1 &rarr; 5 &rarr; 10 &rarr; 15 &rarr; 21)</text>
+              <path d="M 50 148 Q 95 46, 130 60 T 230 130 T 452 144" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+              <text x="112" y="50" font-size="9" font-weight="bold" fill="#1d4ed8">1. Bacteria</text>
+              <path d="M 50 150 Q 140 146, 195 66 T 315 132 T 452 146" fill="none" stroke="#0d9488" stroke-width="2.4"/>
+              <text x="200" y="62" font-size="9" font-weight="bold" fill="#0f766e">2. Flagellates</text>
+              <path d="M 50 152 Q 210 150, 285 72 T 395 122 T 452 134" fill="none" stroke="#d97706" stroke-width="2.4"/>
+              <text x="295" y="70" font-size="9" font-weight="bold" fill="#b45309">3. Ciliates</text>
+              <path d="M 50 152 Q 290 150, 375 92 T 452 70" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="5 2"/>
+              <text x="380" y="62" font-size="9" font-weight="bold" fill="#15803d">4. Amoebae/Algae</text>
+              <rect x="492" y="10" width="258" height="175" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="621" y="29" font-size="11" font-weight="bold" fill="#1b2a5e" text-anchor="middle">VERTICAL O&#x2082; &amp; LIGHT GRADIENT</text>
+              <rect x="520" y="40" width="202" height="132" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+              <rect x="522" y="42" width="198" height="36" rx="8" fill="#bbf7d0"/>
+              <text x="621" y="57" font-size="9.5" font-weight="bold" fill="#14532d" text-anchor="middle">Surface Pellicle (High O&#x2082; / Light)</text>
+              <text x="621" y="70" font-size="8.8" fill="#166534" text-anchor="middle">Aerobes, Euglena, Paramecium</text>
+              <text x="621" y="100" font-size="9.5" font-weight="bold" fill="#0369a1" text-anchor="middle">Mid-Water (Moderate O&#x2082;)</text>
+              <text x="621" y="113" font-size="8.8" fill="#075985" text-anchor="middle">Free-swimming Ciliates &amp; Flagellates</text>
+              <rect x="522" y="130" width="198" height="40" rx="8" fill="#fed7aa"/>
+              <text x="621" y="146" font-size="9.5" font-weight="bold" fill="#7c2d12" text-anchor="middle">Bottom Sediment (Anoxic)</text>
+              <text x="621" y="159" font-size="8.8" fill="#9a3412" text-anchor="middle">Anaerobes, Amoeba, Detritus</text>
+            </svg>
+            <figcaption><strong>Diagram 4:</strong> Trophic succession curves over time (left) and vertical O<sub>2</sub>/light niche zonation in a hay infusion microcosm (right).</figcaption>
+          </figure>
+        </section>
+
+        <!-- POINTER 5 -->
+        <section id="p5" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Pointer 5 &bull; Clinical &amp; Evolutionary Microbiology</span>
+            <h2>Antibiotic Resistance: Mechanisms, HGT &amp; Contributing Factors</h2>
+          </div>
+          <p><strong>Antimicrobial Resistance (AMR)</strong> spreads via natural selection when antibiotics kill susceptible cells, leaving resistant mutants or R-plasmid recipients to proliferate.</p>
+          <ul>
+            <li><strong>4 Core Mechanisms:</strong> (1) <em>Enzymatic Inactivation</em> (&beta;-lactamases cleaving penicillins); (2) <em>Active Efflux Pumps</em> expelling drugs; (3) <em>Target Site Modification</em> (PBP2a in MRSA, mutated 23S rRNA); (4) <em>Reduced Permeability</em> (mutated/closed outer-membrane porins).</li>
+            <li><strong>Horizontal Gene Transfer (HGT):</strong> <em>Conjugation</em> (sex pilus transferring R-plasmids), <em>Transformation</em> (naked DNA uptake), and <em>Transduction</em> (bacteriophage transfer).</li>
+            <li><strong>Drivers:</strong> Overprescription for viral colds, stopping courses early, sub-therapeutic antibiotic use in livestock agriculture, and poor hospital infection control.</li>
+          </ul>
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 190" role="img" aria-label="Antibiotic Resistance Mechanisms and HGT">
+              <rect x="0" y="0" width="760" height="190" fill="#fff"/>
+              <rect x="10" y="10" width="468" height="170" rx="8" fill="#f8fafc" stroke="#1b2a5e" stroke-width="1.5"/>
+              <text x="244" y="28" font-size="11" font-weight="bold" fill="#1b2a5e" text-anchor="middle">FOUR BIOCHEMICAL MECHANISMS OF RESISTANCE</text>
+              <rect x="106" y="44" width="276" height="114" rx="50" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+              <text x="244" y="104" font-size="10.5" font-weight="bold" fill="#312e81" text-anchor="middle">Resistant Bacterium</text>
+              <rect x="22" y="40" width="144" height="38" rx="6" fill="#fef3c7" stroke="#d97706"/>
+              <text x="94" y="56" font-size="9.5" font-weight="bold" fill="#92400e" text-anchor="middle">1. Reduced Permeability</text>
+              <text x="94" y="69" font-size="8.8" fill="#78350f" text-anchor="middle">Porin channel loss</text>
+              <rect x="322" y="40" width="144" height="38" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+              <text x="394" y="56" font-size="9.5" font-weight="bold" fill="#991b1b" text-anchor="middle">2. Efflux Pumps</text>
+              <text x="394" y="69" font-size="8.8" fill="#7f1d1d" text-anchor="middle">Actively expels drug</text>
+              <rect x="22" y="128" width="144" height="38" rx="6" fill="#f3e8ff" stroke="#7e22ce"/>
+              <text x="94" y="144" font-size="9.5" font-weight="bold" fill="#6b21a8" text-anchor="middle">3. Enzyme Inactivation</text>
+              <text x="94" y="157" font-size="8.8" fill="#581c87" text-anchor="middle">&beta;-lactamase cleaves drug</text>
+              <rect x="322" y="128" width="144" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="394" y="144" font-size="9.5" font-weight="bold" fill="#166534" text-anchor="middle">4. Target Modification</text>
+              <text x="394" y="157" font-size="8.8" fill="#14532d" text-anchor="middle">Altered PBP2a / ribosome</text>
+              <rect x="492" y="10" width="258" height="170" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+              <text x="621" y="28" font-size="11" font-weight="bold" fill="#9a3412" text-anchor="middle">HORIZONTAL GENE TRANSFER (HGT)</text>
+              <rect x="506" y="40" width="230" height="38" rx="6" fill="#fff" stroke="#fdba74"/>
+              <text x="621" y="55" font-size="9.5" font-weight="bold" fill="#9a3412" text-anchor="middle">Conjugation (Sex Pilus)</text>
+              <text x="621" y="68" font-size="8.8" fill="#475569" text-anchor="middle">Transfers R-plasmid cell-to-cell</text>
+              <rect x="506" y="86" width="230" height="38" rx="6" fill="#fff" stroke="#fdba74"/>
+              <text x="621" y="101" font-size="9.5" font-weight="bold" fill="#9a3412" text-anchor="middle">Transformation (Naked DNA)</text>
+              <text x="621" y="114" font-size="8.8" fill="#475569" text-anchor="middle">Competent cell uptakes free DNA</text>
+              <rect x="506" y="132" width="230" height="38" rx="6" fill="#fff" stroke="#fdba74"/>
+              <text x="621" y="147" font-size="9.5" font-weight="bold" fill="#9a3412" text-anchor="middle">Transduction (Bacteriophage)</text>
+              <text x="621" y="160" font-size="8.8" fill="#475569" text-anchor="middle">Virus injects donor resistance gene</text>
+            </svg>
+            <figcaption><strong>Diagram 5:</strong> Cellular resistance mechanisms (left) and the three HGT pathways accelerating multidrug resistance (right).</figcaption>
+          </figure>
+        </section>
+
+        <!-- POINTER 6 -->
+        <section id="p6" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Pointer 6 &bull; Universal Phylogeny</span>
+            <h2>The Three Domains of Life (Carl Woese's rRNA System)</h2>
+          </div>
+          <p>Comparing <strong>16S/18S rRNA</strong> sequences divides all cellular life into <strong>Bacteria</strong>, <strong>Archaea</strong>, and <strong>Eukarya</strong>. Phylogenetically, <strong>Archaea are closer to Eukarya</strong> than to Bacteria, sharing histones, complex RNA polymerases, and methionine initiation.</p>
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 148" role="img" aria-label="Three Domains Phylogenetic Tree">
+              <rect x="0" y="0" width="760" height="148" fill="#fff"/>
+              <text x="380" y="20" font-size="11.5" font-weight="bold" fill="#1b2a5e" text-anchor="middle">UNIVERSAL PHYLOGENETIC TREE (LUCA &amp; THREE DOMAINS)</text>
+              <line x1="70" y1="118" x2="210" y2="118" stroke="#334155" stroke-width="3"/>
+              <circle cx="70" cy="118" r="5" fill="#1b2a5e"/>
+              <text x="70" y="136" font-size="9.5" font-weight="bold" fill="#334155" text-anchor="middle">LUCA</text>
+              <line x1="210" y1="118" x2="350" y2="42" stroke="#0d9488" stroke-width="3"/>
+              <rect x="358" y="27" width="384" height="30" rx="6" fill="#ccfbf1" stroke="#0d9488"/>
+              <text x="370" y="46" font-size="10.2" font-weight="bold" fill="#115e59">BACTERIA &mdash; Peptidoglycan, Ester Lipids, 70S, fMet</text>
+              <line x1="210" y1="118" x2="310" y2="106" stroke="#ea580c" stroke-width="3"/>
+              <circle cx="310" cy="106" r="4.5" fill="#ea580c"/>
+              <line x1="310" y1="106" x2="350" y2="80" stroke="#ea580c" stroke-width="3"/>
+              <rect x="358" y="65" width="384" height="30" rx="6" fill="#ffedd5" stroke="#ea580c"/>
+              <text x="370" y="84" font-size="10.2" font-weight="bold" fill="#9a3412">ARCHAEA &mdash; Ether Lipids, Histones, 70S, Met, Methanogens</text>
+              <line x1="310" y1="106" x2="350" y2="120" stroke="#4338ca" stroke-width="3"/>
+              <rect x="358" y="104" width="384" height="30" rx="6" fill="#e0e7ff" stroke="#4338ca"/>
+              <text x="370" y="123" font-size="10.2" font-weight="bold" fill="#312e81">EUKARYA &mdash; Nucleus, Organelles, Ester Lipids, 80S, Met</text>
+            </svg>
+            <figcaption><strong>Diagram 6:</strong> Universal phylogenetic tree rooted at LUCA showing the sister relationship between Archaea and Eukarya.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="study-table">
+              <thead><tr><th>Feature</th><th>Bacteria</th><th>Archaea</th><th>Eukarya</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Nucleus &amp; Organelles</strong></td><td>Absent</td><td>Absent</td><td><strong>Present</strong></td></tr>
+                <tr><td><strong>Cell Wall</strong></td><td><strong>Peptidoglycan</strong></td><td>Pseudomurein / S-layer</td><td>Cellulose, chitin, or none</td></tr>
+                <tr><td><strong>Membrane Lipids</strong></td><td>Ester, unbranched</td><td><strong>Ether, branched</strong></td><td>Ester, unbranched</td></tr>
+                <tr><td><strong>Histones &amp; Introns</strong></td><td>No histones; rare introns</td><td><strong>Histones</strong>; some introns</td><td><strong>Histones</strong>; common introns</td></tr>
+                <tr><td><strong>Ribosome &amp; Initiator</strong></td><td>70S; <strong>fMet</strong></td><td>70S; <strong>Met</strong></td><td><strong>80S</strong> (70S in organelles); <strong>Met</strong></td></tr>
+                <tr><td><strong>RNA Polymerase</strong></td><td>1 simple (4 subunits)</td><td>Complex (10&ndash;14 subunits)</td><td>3 complex (Pol I, II, III)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- POINTER 7 -->
+        <section id="p7" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Pointer 7 &bull; Eukaryotic Origin</span>
+            <h2>Endosymbiotic Theory (Primary &amp; Secondary Endosymbiosis)</h2>
+          </div>
+          <p>Championed by <strong>Lynn Margulis</strong>, serial endosymbiosis explains that an ancestral host engulfed an aerobic <strong>&alpha;-proteobacterium</strong> (forming the 2-membrane <strong>mitochondrion</strong>) and later a photosynthetic <strong>cyanobacterium</strong> (forming the 2-membrane <strong>chloroplast</strong>). In <strong>secondary endosymbiosis</strong>, a heterotrophic eukaryote engulfed a red or green alga, yielding 3&ndash;4 membrane plastids (<em>Euglena</em>, diatoms, kelp).</p>
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 185" role="img" aria-label="Endosymbiotic Evolution Pathway">
+              <rect x="0" y="0" width="760" height="185" fill="#fff"/>
+              <ellipse cx="84" cy="94" rx="64" ry="46" fill="#f1f5f9" stroke="#1b2a5e" stroke-width="1.8"/>
+              <circle cx="84" cy="94" r="18" fill="#cbd5e1" stroke="#334155"/>
+              <text x="84" y="98" font-size="9" font-weight="bold" fill="#1e293b" text-anchor="middle">Nucleus</text>
+              <text x="84" y="22" font-size="10" font-weight="bold" fill="#1b2a5e" text-anchor="middle">1. Proto-Eukaryote</text>
+              <line x1="154" y1="94" x2="194" y2="94" stroke="#1b2a5e" stroke-width="2"/>
+              <polygon points="198,94 190,89 190,99" fill="#1b2a5e"/>
+              <ellipse cx="176" cy="62" rx="16" ry="8" fill="#fca5a5" stroke="#b91c1c"/>
+              <text x="176" y="46" font-size="8.8" font-weight="bold" fill="#b91c1c" text-anchor="middle">+ &alpha;-Proteobact.</text>
+              <ellipse cx="278" cy="94" rx="70" ry="48" fill="#f1f5f9" stroke="#1b2a5e" stroke-width="1.8"/>
+              <circle cx="258" cy="92" r="17" fill="#cbd5e1" stroke="#334155"/>
+              <ellipse cx="310" cy="82" rx="14" ry="7" fill="#fca5a5" stroke="#b91c1c"/>
+              <ellipse cx="306" cy="110" rx="14" ry="7" fill="#fca5a5" stroke="#b91c1c"/>
+              <text x="278" y="22" font-size="10" font-weight="bold" fill="#1b2a5e" text-anchor="middle">2. Mitochondria</text>
+              <text x="278" y="164" font-size="9.2" font-weight="bold" fill="#b91c1c" text-anchor="middle">Primary (2 membranes)</text>
+              <line x1="354" y1="94" x2="394" y2="94" stroke="#1b2a5e" stroke-width="2"/>
+              <polygon points="398,94 390,89 390,99" fill="#1b2a5e"/>
+              <ellipse cx="376" cy="62" rx="16" ry="8" fill="#86efac" stroke="#15803d"/>
+              <text x="376" y="46" font-size="8.8" font-weight="bold" fill="#15803d" text-anchor="middle">+ Cyanobact.</text>
+              <ellipse cx="480" cy="94" rx="72" ry="48" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+              <circle cx="458" cy="92" r="16" fill="#cbd5e1" stroke="#334155"/>
+              <ellipse cx="510" cy="78" rx="13" ry="6.5" fill="#fca5a5" stroke="#b91c1c"/>
+              <ellipse cx="512" cy="108" rx="16" ry="8" fill="#86efac" stroke="#15803d"/>
+              <text x="480" y="22" font-size="10" font-weight="bold" fill="#15803d" text-anchor="middle">3. Chloroplast</text>
+              <text x="480" y="164" font-size="9.2" font-weight="bold" fill="#15803d" text-anchor="middle">Plants &amp; Red/Green Algae</text>
+              <line x1="558" y1="94" x2="592" y2="94" stroke="#1b2a5e" stroke-width="2"/>
+              <polygon points="596,94 588,89 588,99" fill="#1b2a5e"/>
+              <ellipse cx="674" cy="94" rx="70" ry="48" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <circle cx="652" cy="92" r="16" fill="#cbd5e1" stroke="#334155"/>
+              <ellipse cx="702" cy="96" rx="22" ry="13" fill="none" stroke="#1d4ed8" stroke-dasharray="3 2"/>
+              <ellipse cx="702" cy="96" rx="15" ry="8" fill="#86efac" stroke="#15803d"/>
+              <text x="674" y="22" font-size="10" font-weight="bold" fill="#1d4ed8" text-anchor="middle">4. Secondary</text>
+              <text x="674" y="164" font-size="9.2" font-weight="bold" fill="#1d4ed8" text-anchor="middle">3&ndash;4 membranes (Euglena)</text>
+            </svg>
+            <figcaption><strong>Diagram 7:</strong> Primary endosymbiosis (&alpha;-proteobacteria &rarr; mitochondria; cyanobacteria &rarr; chloroplasts) and secondary endosymbiosis of eukaryotic algae.</figcaption>
+          </figure>
+          <div class="callout teal">
+            <strong>Supporting Evidence:</strong> (1) Double/multiple membranes (inner membrane has bacterial cardiolipin &amp; porins); (2) Circular naked DNA lacking histones; (3) 70S ribosomes inhibited by bacterial antibiotics (chloramphenicol/streptomycin); (4) Autonomous binary fission; (5) 16S rRNA phylogenetic similarity to &alpha;-proteobacteria and cyanobacteria.
+          </div>
+        </section>
+
+        <!-- POINTER 8 -->
+        <section id="p8" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Pointer 8 &bull; Applied &amp; Environmental Microbiology</span>
+            <h2>Ecological &amp; Practical Importance of Microorganisms</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="study-table">
+              <thead><tr><th style="width:20%;">Domain</th><th style="width:32%;">Key Microbes / Concepts</th><th style="width:48%;">Biological Trait &amp; Practical Significance</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Medical Microbiology &amp; Koch</strong></td><td><strong>Robert Koch's Postulates</strong>; <em>Bacillus anthracis</em>, <em>Mycobacterium tuberculosis</em></td><td>Established pure culture agar plate technique &amp; oil-immersion microscopy to prove a specific microbe causes a specific disease (anthrax, tuberculosis).</td></tr>
+                <tr><td><strong>Nitrogen Cycle &amp; Ecosystems</strong></td><td><em>Rhizobium</em>, <em>Nitrosomonas</em>, <em>Nitrobacter</em>, Cyanobacteria, decomposers</td><td><em>Rhizobium</em> fixes atmospheric N<sub>2</sub> into NH<sub>3</sub> in legume nodules; <em>Nitrosomonas</em> &amp; <em>Nitrobacter</em> perform nitrification; decomposers recycle organic matter.</td></tr>
+                <tr><td><strong>Food, Medicine &amp; Biotech</strong></td><td><em>Lactobacillus</em>, <em>Streptomyces</em>, <em>E. coli</em> (insulin), <strong>CRISPR</strong>, <em>Thermus aquaticus</em>, extremozymes, methanogens</td><td><em>Lactobacillus</em> ferments dairy; <em>Streptomyces</em> yields antibiotics; recombinant <em>E. coli</em> produces human insulin; bacterial CRISPR-Cas9 edits genes; <em>Taq</em> polymerase powers PCR; extremozymes work in industrial heat/pH; methanogens generate <strong>biogas (CH<sub>4</sub>)</strong>.</td></tr>
+                <tr><td><strong>Agriculture &amp; Plant Pathogens</strong></td><td><em>Ralstonia solanacearum</em>, <em>Burkholderia glumae</em>, <em>Pectobacterium</em>, <em>Agrobacterium tumefaciens</em></td><td><strong><em>Ralstonia solanacearum</em></strong> causes <strong>Bugtok disease</strong> in Philippine bananas; <em>Burkholderia glumae</em> causes bacterial panicle blight in rice; <em>Pectobacterium</em> causes soft rot; <em>Agrobacterium tumefaciens</em> causes crown gall tumors (and serves as a plant genetic engineering T-DNA vector).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- POINTER 9 -->
+        <section id="p9" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Pointer 9 &bull; Microbial Systematics</span>
+            <h2>Classification &amp; Comparative Characteristics of Major Groups</h2>
+          </div>
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 175" role="img" aria-label="Four Protist Supergroups Overview">
+              <rect x="0" y="0" width="760" height="175" fill="#fff"/>
+              <text x="380" y="20" font-size="11.5" font-weight="bold" fill="#1b2a5e" text-anchor="middle">FOUR MAJOR EUKARYOTIC PROTIST SUPERGROUPS</text>
+              <rect x="10" y="30" width="178" height="135" rx="7" fill="#fef3c7" stroke="#d97706"/>
+              <text x="99" y="48" font-size="10.5" font-weight="bold" fill="#92400e" text-anchor="middle">1. EXCAVATA</text>
+              <text x="18" y="65" font-size="9" fill="#1e293b">&bull; Excavated feeding groove</text>
+              <text x="18" y="81" font-size="9" fill="#1e293b">&bull; Diplomonads: Giardia</text>
+              <text x="24" y="93" font-size="8.6" fill="#475569">(2 nuclei, mitosomes)</text>
+              <text x="18" y="109" font-size="9" fill="#1e293b">&bull; Parabasalids: Trichomonas</text>
+              <text x="24" y="121" font-size="8.6" fill="#475569">(hydrogenosomes)</text>
+              <text x="18" y="137" font-size="9" fill="#1e293b">&bull; Euglena; Trypanosoma</text>
+              <text x="24" y="149" font-size="8.6" fill="#475569">(antigenic variation; Chagas)</text>
+
+              <rect x="198" y="30" width="178" height="135" rx="7" fill="#e0f2fe" stroke="#0284c7"/>
+              <text x="287" y="48" font-size="10.5" font-weight="bold" fill="#0369a1" text-anchor="middle">2. SAR CLADE</text>
+              <text x="206" y="65" font-size="9" fill="#1e293b">&bull; Stramenopiles: Diatoms,</text>
+              <text x="212" y="77" font-size="8.6" fill="#475569">Kelp (hairy flagellum)</text>
+              <text x="206" y="95" font-size="9" fill="#1e293b">&bull; Alveolates: Dinoflagellates,</text>
+              <text x="212" y="107" font-size="8.6" fill="#475569">Plasmodium falciparum,</text>
+              <text x="212" y="119" font-size="8.6" fill="#475569">Paramecium (ciliates)</text>
+              <text x="206" y="137" font-size="9" fill="#1e293b">&bull; Rhizarians: Forams (CaCO&#x2083;)</text>
+
+              <rect x="386" y="30" width="178" height="135" rx="7" fill="#dcfce7" stroke="#16a34a"/>
+              <text x="475" y="48" font-size="10.5" font-weight="bold" fill="#166534" text-anchor="middle">3. ARCHAEPLASTIDA</text>
+              <text x="394" y="65" font-size="9" fill="#1e293b">&bull; Primary endosymbiotic</text>
+              <text x="400" y="77" font-size="8.6" fill="#475569">plastids (2 membranes)</text>
+              <text x="394" y="97" font-size="9" fill="#1e293b">&bull; Red Algae (Rhodophyta):</text>
+              <text x="400" y="109" font-size="8.6" fill="#475569">phycoerythrin (Porphyra)</text>
+              <text x="394" y="129" font-size="9" fill="#1e293b">&bull; Green Algae: Chlamydomonas,</text>
+              <text x="400" y="141" font-size="8.6" fill="#475569">Volvox, Ulva &rarr; Land Plants</text>
+
+              <rect x="574" y="30" width="176" height="135" rx="7" fill="#f3e8ff" stroke="#7e22ce"/>
+              <text x="662" y="48" font-size="10.5" font-weight="bold" fill="#6b21a8" text-anchor="middle">4. UNIKONTA</text>
+              <text x="582" y="65" font-size="9" fill="#1e293b">&bull; Amoebozoans: blunt lobose</text>
+              <text x="588" y="77" font-size="8.6" fill="#475569">pseudopodia (Amoeba,</text>
+              <text x="588" y="89" font-size="8.6" fill="#475569">Entamoeba, slime molds)</text>
+              <text x="582" y="111" font-size="9" fill="#1e293b">&bull; Opisthokonts: posterior</text>
+              <text x="588" y="123" font-size="8.6" fill="#475569">flagellum (Choanoflagellates,</text>
+              <text x="588" y="135" font-size="8.6" fill="#475569">Fungi, Animals)</text>
+            </svg>
+            <figcaption><strong>Diagram 8:</strong> Comparative overview of the four eukaryotic protist supergroups: Excavata, SAR Clade, Archaeplastida, and Unikonta.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="study-table">
+              <thead><tr><th>Taxon / Group</th><th>Organization &amp; Morphology</th><th>Metabolism &amp; Reproduction</th><th>Ecological / Clinical Role</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Proteobacteria</strong> (Gram&minus;)</td><td>Diverse rods, cocci, spirilla (&alpha;, &beta;, &gamma;, &delta;, &epsilon;).</td><td>Photo-, chemo-, and heterotrophs; binary fission.</td><td><em>Rhizobium</em>, <em>E. coli</em>, <em>Salmonella</em>, <em>Vibrio</em>, <em>Helicobacter</em>.</td></tr>
+                <tr><td><strong>Firmicutes &amp; Actinobacteria</strong> (Gram+)</td><td>Firmicutes: low G+C, heat-resistant <strong>endospores</strong>. Actinobacteria: high G+C branching filaments.</td><td>Chemoheterotrophic; binary fission, endospores, conidia.</td><td><em>Bacillus, Clostridium, Lactobacillus</em>; <em>Streptomyces</em> (antibiotics), <em>Mycobacterium</em>.</td></tr>
+                <tr><td><strong>Cyanobacteria, Spirochetes &amp; Chlamydiae</strong></td><td>Cyano: <strong>heterocysts</strong> (N<sub>2</sub> fixation). Spirochetes: helical + <strong>axial filaments</strong>. Chlamydiae: tiny coccoid, no peptidoglycan.</td><td>Cyano: O<sub>2</sub> photosynthesis. Chlamydiae: obligate intracellular parasites.</td><td><em>Anabaena, Nostoc</em>; <em>Treponema</em> (syphilis), <em>Borrelia</em> (Lyme); <em>Chlamydia trachomatis</em>.</td></tr>
+                <tr><td><strong>Archaea Phyla</strong> (Eury-, Cren-, Thaum-)</td><td>Rods, cocci, lobed cells; S-layer or pseudomurein.</td><td>Methanogenesis, halophily, sulfur hyperthermophily, ammonia oxidation.</td><td><em>Methanobacterium, Halobacterium, Sulfolobus, Nitrosopumilus</em>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB 2: EXAM (REPEATABLE 100-POINT MOCK EXAM)                        -->
+  <!-- =================================================================== -->
+  <section id="panel-exam" class="tab-panel">
+    <div class="header-banner">
+      <div>
+        <span class="badge">Repeatable 100-Point Mock Exam &bull; 72 Randomized Items</span>
+        <h2 style="margin:0.25rem 0 0.25rem;font-size:1.3rem;color:var(--navy-950);">Quarter 2 Microbiology Full Examination</h2>
+        <p style="margin:0;font-size:0.85rem;color:var(--slate-600);">Draws freshly from a <strong>105-question bank</strong>: 30 MC (30 pts) + 20 ID (20 pts) + 15 Odd One Out (15 pts) + 7 Short Response (35 pts) = <strong>100 Points</strong>.</p>
+      </div>
+      <div class="row">
+        <select id="exam-timer-select" class="select-in" aria-label="Exam Timer">
+          <option value="0">Timer: Off</option>
+          <option value="60">60 Minutes</option>
+          <option value="90">90 Minutes</option>
+        </select>
+        <button type="button" id="btn-new-exam" class="btn btn-primary">Generate New 100-Pt Exam</button>
+      </div>
+    </div>
+
+    <div class="sticky-progress">
+      <div class="row" style="justify-content:space-between;">
+        <div class="row">
+          <span id="exam-progress-text" style="font-size:0.84rem;font-weight:800;color:var(--navy-900);">0 / 72 answered</span>
+          <span id="exam-attempt-lbl" style="font-size:0.82rem;font-weight:700;color:var(--indigo-600);">Attempt #1</span>
+          <span id="exam-timer-disp" class="timer-pill hidden">60:00</span>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-outline btn-sm" data-jump="exam-p1">Part I (MC)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-jump="exam-p2">Part II (ID)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-jump="exam-p3">Part III (Odd)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-jump="exam-p4">Part IV (SR)</button>
+        </div>
+      </div>
+      <div class="progress-track"><div id="exam-progress-fill" class="progress-fill"></div></div>
+    </div>
+
+    <div id="exam-results" class="results-box hidden">
+      <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--slate-200);padding-bottom:0.9rem;">
+        <div>
+          <span class="badge">Exam Score Report</span>
+          <h3 style="margin:0.2rem 0;font-size:1.5rem;color:var(--navy-950);">
+            Total Score: <span id="ex-total" style="color:var(--indigo-600);">0 / 100</span>
+            (<span id="ex-pct">0%</span> &mdash; <span id="ex-grade">F</span>)
+          </h3>
+          <p style="margin:0;font-size:0.8rem;color:var(--slate-600);">Adjust Part IV rubric self-scores (0&ndash;5 pts) or Part II typo overrides to update your live score.</p>
+        </div>
+        <button type="button" id="btn-retake-exam" class="btn btn-dark">Generate New 100-Pt Exam</button>
+      </div>
+      <div class="score-grid-4">
+        <div class="score-tile"><div class="lbl">Part I: Multiple Choice</div><div id="ex-mc" class="val">0 / 30</div></div>
+        <div class="score-tile"><div class="lbl">Part II: Identification</div><div id="ex-id" class="val">0 / 20</div></div>
+        <div class="score-tile"><div class="lbl">Part III: Odd One Out</div><div id="ex-odd" class="val">0 / 15</div></div>
+        <div class="score-tile"><div class="lbl">Part IV: Short Response</div><div id="ex-sr" class="val">0 / 35</div></div>
+      </div>
+      <h4 style="margin:0;font-size:0.9rem;color:var(--navy-900);">Topic-by-Topic Mastery Breakdown (Pointers 1&ndash;9)</h4>
+      <div id="ex-mastery" class="mastery-grid"></div>
+    </div>
+
+    <div id="exam-mount"></div>
+
+    <div id="exam-submit-bar" class="card row" style="justify-content:space-between;">
+      <p style="margin:0;font-size:0.87rem;color:var(--slate-600);">Ready to grade your 100-point exam? Parts I&ndash;III auto-grade immediately and Part IV unlocks rubrics.</p>
+      <button type="button" id="btn-submit-exam" class="btn btn-teal" style="padding:0.7rem 1.5rem;">Submit &amp; Grade Exam</button>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB 3: QUIZ (REPEATABLE QUICK QUIZ)                                 -->
+  <!-- =================================================================== -->
+  <section id="panel-quiz" class="tab-panel">
+    <div class="header-banner">
+      <div>
+        <span class="badge amber">Customizable Quick Quiz &bull; 105-Item Bank</span>
+        <h2 style="margin:0.25rem 0 0.25rem;font-size:1.3rem;color:var(--navy-950);">Rapid Practice Drill</h2>
+        <p style="margin:0;font-size:0.85rem;color:var(--slate-600);">Pick question formats, focus on any Pointer (1&ndash;9), choose question count, and drill endlessly.</p>
+      </div>
+      <button type="button" id="btn-new-quiz" class="btn btn-amber">Start / New Quiz</button>
+    </div>
+
+    <div class="quiz-filters">
+      <div>
+        <span class="f-lbl">1. Question Types</span>
+        <div class="chk-grid">
+          <label><input type="checkbox" id="qf-mc" checked> Multiple Choice</label>
+          <label><input type="checkbox" id="qf-id" checked> Identification</label>
+          <label><input type="checkbox" id="qf-odd" checked> Odd One Out</label>
+          <label><input type="checkbox" id="qf-sr" checked> Short Response</label>
+        </div>
+      </div>
+      <div>
+        <label class="f-lbl" for="qf-ptr">2. Pointer Focus</label>
+        <select id="qf-ptr" class="select-in" style="width:100%;">
+          <option value="all">All 9 Exam Pointers</option>
+          <option value="1">Pointer 1: Lesson 7.2 (Bacteria vs. Archaea)</option>
+          <option value="2">Pointer 2: Microscopy &amp; Staining</option>
+          <option value="3">Pointer 3: Archaea &amp; Extremophiles</option>
+          <option value="4">Pointer 4: Hay Infusion Assay</option>
+          <option value="5">Pointer 5: Antibiotic Resistance</option>
+          <option value="6">Pointer 6: Three Domains of Life</option>
+          <option value="7">Pointer 7: Endosymbiotic Theory</option>
+          <option value="8">Pointer 8: Microbial Importance</option>
+          <option value="9">Pointer 9: Classification &amp; Taxa</option>
+        </select>
+      </div>
+      <div>
+        <span class="f-lbl">3. Length &amp; Feedback Mode</span>
+        <div class="row">
+          <select id="qf-count" class="select-in">
+            <option value="5">5 Questions</option>
+            <option value="10" selected>10 Questions</option>
+            <option value="15">15 Questions</option>
+            <option value="20">20 Questions</option>
+          </select>
+          <select id="qf-mode" class="select-in">
+            <option value="instant" selected>Instant Check</option>
+            <option value="end">Submit at End</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz-notice" class="callout amber hidden"></div>
+
+    <div id="quiz-results" class="results-box hidden" style="border-color:var(--amber-600);">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <span class="badge amber">Quiz Result</span>
+          <h3 style="margin:0.2rem 0;font-size:1.3rem;color:var(--navy-950);">
+            Score: <span id="qz-score" style="color:var(--amber-700);">0 / 0</span> (<span id="qz-pct">0%</span>)
+          </h3>
+        </div>
+        <button type="button" id="btn-retry-quiz" class="btn btn-dark">Start / New Quiz</button>
+      </div>
+    </div>
+
+    <div id="quiz-mount"></div>
+
+    <div class="card row" style="justify-content:space-between;">
+      <span id="quiz-session-lbl" style="font-size:0.82rem;font-weight:700;color:var(--slate-500);">Quiz Session #1</span>
+      <button type="button" id="btn-submit-quiz" class="btn btn-amber">Check All Quiz Answers</button>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB 4: VIDEO GUIDES (ONE-TAP BUILT-IN 29-VIDEO PLAYLIST)            -->
+  <!-- =================================================================== -->
+  <section id="panel-videos" class="tab-panel">
+    <div class="vid-top-bar">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <span class="badge teal">One-Tap Built-In Class Library</span>
+          <h2 style="margin:0.2rem 0 0;font-size:1.28rem;color:var(--navy-950);">Video Study Guides (Modules 7&ndash;9)</h2>
+        </div>
+        <span id="vid-watched-lbl" style="font-size:0.88rem;font-weight:800;color:var(--teal-700);">0 / 29 Videos Watched</span>
+      </div>
+      <div class="progress-track"><div id="vid-watched-fill" class="progress-fill"></div></div>
+      <div class="mod-pills" id="mod-filter-bar" role="group" aria-label="Module Filters">
+        <button type="button" class="pill-btn active" data-mod="all">All (29)</button>
+        <button type="button" class="pill-btn" data-mod="7">Module 7: Bacteria (10)</button>
+        <button type="button" class="pill-btn" data-mod="8">Module 8: Archaea (9)</button>
+        <button type="button" class="pill-btn" data-mod="9">Module 9: Protista (10)</button>
+      </div>
+    </div>
+
+    <div class="vid-layout">
+      <div class="vid-left">
+        <div class="card" id="vid-player-card" style="display:flex;flex-direction:column;gap:0.8rem;">
+          <div>
+            <span id="vid-badge-num" class="badge">Video 1 of 29</span>
+            <span id="vid-badge-mod" class="badge amber" style="margin-left:0.35rem;">Module 7</span>
+            <h3 id="vid-title" style="margin:0.3rem 0 0;font-size:1.06rem;color:var(--navy-950);">Module 7 Bacteria &ndash; Part 01 (Intro)</h3>
+          </div>
+          <div class="player-box">
+            <iframe id="vid-iframe" src="" title="Google Drive Video Player" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          </div>
+          <div class="row" style="padding-top:0.45rem;border-top:1px solid var(--slate-200);">
+            <button type="button" id="btn-vid-prev" class="btn btn-outline btn-sm">&larr; Previous Video</button>
+            <button type="button" id="btn-vid-next" class="btn btn-outline btn-sm">Next Video &rarr;</button>
+            <button type="button" id="btn-vid-watch" class="btn btn-teal btn-sm">Mark as Watched</button>
+            <a id="btn-vid-drive" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Open in Google Drive &nearr;</a>
+          </div>
+          <div class="row">
+            <button type="button" id="btn-vid-review" class="btn btn-outline btn-sm">Read Related Review</button>
+            <button type="button" id="btn-vid-quiz" class="btn btn-amber btn-sm">Quiz This Topic</button>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:0.7rem;">
+          <div class="row" style="justify-content:space-between;">
+            <div>
+              <h3 style="margin:0;font-size:0.98rem;color:var(--navy-900);">Study Notes Scratchpad</h3>
+              <span style="font-size:0.74rem;color:var(--slate-500);">Auto-saved safely (works even in sandboxed previews)</span>
+            </div>
+            <span id="notes-toast" class="toast"></span>
+          </div>
+          <textarea id="study-notes" class="area-in" style="min-height:135px;" placeholder="Write timestamps, definitions, or questions while watching..."></textarea>
+          <div class="row">
+            <button type="button" id="btn-notes-copy" class="btn btn-primary btn-sm">Copy Notes</button>
+            <button type="button" id="btn-notes-clear" class="btn btn-outline btn-sm">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:1.05rem;">
+        <div class="row" style="justify-content:space-between;margin-bottom:0.7rem;">
+          <h3 style="margin:0;font-size:0.98rem;color:var(--navy-900);">Select a Video to Watch</h3>
+          <span id="pl-count" style="font-size:0.76rem;font-weight:700;color:var(--slate-500);">29 videos</span>
+        </div>
+        <div id="playlist-mount" class="playlist-scroll"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  Q2 Microbiology Study &amp; 100-Point Exam Portal (Lessons 7.1&ndash;9.4) &bull; Self-Contained, Sandbox-Safe Application
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  /* =========================================================================
+     1. SANDBOX-SAFE STORAGE HELPER (Never throws SecurityError in iframes)
+     ========================================================================= */
+  const SafeStorage = (function() {
+    const mem = {};
+    return {
+      get: function(key) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            const v = window.localStorage.getItem(key);
+            return v !== null ? v : (mem[key] !== undefined ? mem[key] : null);
+          }
+        } catch (e) {}
+        return mem[key] !== undefined ? mem[key] : null;
+      },
+      set: function(key, val) {
+        mem[key] = String(val);
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(key, String(val));
+          }
+        } catch (e) {}
+      },
+      remove: function(key) {
+        delete mem[key];
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.removeItem(key);
+          }
+        } catch (e) {}
+      }
+    };
+  })();
+
+  /* =========================================================================
+     2. CORE HELPERS (All Pure Vanilla JS)
+     ========================================================================= */
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function normStr(s) {
+    return String(s || '')
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9+\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function isIdMatch(q, userVal, override) {
+    if (override) return true;
+    const n = normStr(userVal);
+    if (!n) return false;
+    for (let i = 0; i < q.acc.length; i++) {
+      if (normStr(q.acc[i]) === n) return true;
+    }
+    return false;
+  }
+
+  function switchTab(tabName) {
+    const names = ['review', 'exam', 'quiz', 'videos'];
+    for (let i = 0; i < names.length; i++) {
+      const n = names[i];
+      const panel = document.getElementById('panel-' + n);
+      const btn = document.querySelector('#main-nav .nav-btn[data-tab="' + n + '"]');
+      const active = (n === tabName);
+      if (panel) panel.classList.toggle('active', active);
+      if (btn) {
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function jumpToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* =========================================================================
+     3. DATA: TOPICS, 29 VIDEOS, AND 105-QUESTION BANK
+     ========================================================================= */
+  const TOPICS = {
+    1: 'P1: Lesson 7.2 (Bacteria vs. Archaea)',
+    2: 'P2: Microscopy & Staining',
+    3: 'P3: Archaea & Extremophiles',
+    4: 'P4: Hay Infusion Assay',
+    5: 'P5: Antibiotic Resistance',
+    6: 'P6: Three Domains of Life',
+    7: 'P7: Endosymbiotic Theory',
+    8: 'P8: Microbial Importance',
+    9: 'P9: Classification & Taxa'
+  };
+
+  const VIDEOS = [
+    { num: 1,  title: 'Module 7 Bacteria - Part 01 (Intro)',      id: '1vIVKZFjW9lP2kFYkhA_tIWAnjOD5QnkZ', mod: 7, ptr: 1 },
+    { num: 2,  title: 'Module 7 Bacteria - Part 02 (Lesson 7.1)', id: '11uGGzyGNUb9rwImrsw8Pl_g5eAB1o1z-', mod: 7, ptr: 1 },
+    { num: 3,  title: 'Module 7 Bacteria - Part 03 (Lesson 7.1)', id: '1jv6LcmSuplDtOZTO-n0DSWQYAIgbk7I6', mod: 7, ptr: 2 },
+    { num: 4,  title: 'Module 7 Bacteria - Part 04 (Lesson 7.2)', id: '1J7bNXryzaNHcfYlrsD8Y0XwR_2bO4it-', mod: 7, ptr: 1 },
+    { num: 5,  title: 'Module 7 Bacteria - Part 05 (Lesson 7.2)', id: '1Kr9XXeU4HdsrU_ra9UKAFLDBSguQrnbq', mod: 7, ptr: 1 },
+    { num: 6,  title: 'Module 7 Bacteria - Part 06 (Lesson 7.2)', id: '1PcoFXhWL0vXRxwMo8EJRU6wImiWMhbgw', mod: 7, ptr: 1 },
+    { num: 7,  title: 'Module 7 Bacteria - Part 07 (Lesson 7.3)', id: '1fnFhXpSdpda9Mrzo3yStCLlQtoLuKBo0', mod: 7, ptr: 8 },
+    { num: 8,  title: 'Module 7 Bacteria - Part 08 (Lesson 7.3)', id: '10nEcZTMm8iwv0emb9hb5RQiohUU92pt7', mod: 7, ptr: 8 },
+    { num: 9,  title: 'Module 7 Bacteria - Part 09 (Lesson 7.4)', id: '1YalSM12T23LzGpPDDp4oydF0BSMa5DOY', mod: 7, ptr: 5 },
+    { num: 10, title: 'Module 7 Bacteria - Part 10 (Recap)',      id: '1mk-MiEBGH8s81sqIREAwQs-O1xHXrlja', mod: 7, ptr: 9 },
+    { num: 11, title: 'Module 8 Archaea - Part 01 (Intro)',       id: '1Ttip6yb9v2P0AKkcUkkn_HctMqxP-dUa', mod: 8, ptr: 6 },
+    { num: 12, title: 'Module 8 Archaea - Part 02 (Lesson 8.1)',  id: '1foRVTEkDqpT91SfaELWK5K5rpBj9WfMc', mod: 8, ptr: 6 },
+    { num: 13, title: 'Module 8 Archaea - Part 03 (Lesson 8.1)',  id: '1E7sXCEPnLHOoh756ixw_l6ZH8FVYBHf6', mod: 8, ptr: 1 },
+    { num: 14, title: 'Module 8 Archaea - Part 04 (Lesson 8.2)',  id: '1q9l_D9QORaKKmnWjWjFW0RyrzNV3Wgjn', mod: 8, ptr: 3 },
+    { num: 15, title: 'Module 8 Archaea - Part 05 (Lesson 8.2)',  id: '1ZZY1rGqUMY4_SUhVIQ4k2lfNRo2wFMTb', mod: 8, ptr: 3 },
+    { num: 16, title: 'Module 8 Archaea - Part 06 (Lesson 8.3)',  id: '1FMGPMM56XWNgUtMh3Z5qH0VNXZJEw547', mod: 8, ptr: 8 },
+    { num: 17, title: 'Module 8 Archaea - Part 07 (Lesson 8.3)',  id: '1EH_MhJSaAeiOGFEXST88aQICS-kU9B-i', mod: 8, ptr: 8 },
+    { num: 18, title: 'Module 8 Archaea - Part 08 (Lesson 8.4)',  id: '1vVUYupIZyNQnoNF18cr8HmUAPtYv65p9', mod: 8, ptr: 7 },
+    { num: 19, title: 'Module 8 Archaea - Part 09 (Recap)',       id: '1E827TI4dvyOGC0sbCQzz1jhhXaTzChXc', mod: 8, ptr: 3 },
+    { num: 20, title: 'Module 9 Protista - Part 01 (Intro)',      id: '11UWznc1tGMViUyOtn1OW-NIvusBqgSq6', mod: 9, ptr: 9 },
+    { num: 21, title: 'Module 9 Protista - Part 02 (Lesson 9.1)', id: '19Twr_xhT871ecSMPneKv2jt1V-d2dtVH', mod: 9, ptr: 7 },
+    { num: 22, title: 'Module 9 Protista - Part 03 (Lesson 9.1)', id: '1fHItGViyESECir7PO73_twDV48FFaWk6', mod: 9, ptr: 4 },
+    { num: 23, title: 'Module 9 Protista - Part 04 (Lesson 9.2)', id: '1WzzdtUf3VEr_uLrUZlskkHWJDYRvksc8', mod: 9, ptr: 9 },
+    { num: 24, title: 'Module 9 Protista - Part 05 (Lesson 9.2)', id: '1dlx5c1yY9mHggPfft2a_wbAN1ymxsz4F', mod: 9, ptr: 9 },
+    { num: 25, title: 'Module 9 Protista - Part 06 (Lesson 9.3)', id: '1nRaxuRfZeKOXoRy6SQzW3icTUwXmetG1', mod: 9, ptr: 9 },
+    { num: 26, title: 'Module 9 Protista - Part 07 (Lesson 9.3)', id: '1RTYTKHge9AGIP6HbAexRLZgnrjmyQmOs', mod: 9, ptr: 9 },
+    { num: 27, title: 'Module 9 Protista - Part 08 (Lesson 9.4)', id: '1_mD-b1Ttrw_JjV2ZJ2CFScaOproQ676N', mod: 9, ptr: 8 },
+    { num: 28, title: 'Module 9 Protista - Part 09 (Lesson 9.4)', id: '1FXXuBmjPXSrh7glJHjyrQIA_3THZAgRn', mod: 9, ptr: 8 },
+    { num: 29, title: 'Module 9 Protista - Part 10 (Recap)',      id: '1mj7oT4_GdxSwTK1GQaW1GLa6JDC8i-1q', mod: 9, ptr: 9 }
+  ];
+
+  // 105 Questions: 42 MC + 26 ID + 22 Odd One Out + 15 Short Response
+  const BANK = {
+    mc: [
+      { id:'mc1', t:1, q:'Which chemical bond links branched phytanyl chains to glycerol in archaeal membranes?', o:['Ester bond','Ether bond','Peptide bond','Glycosidic bond'], a:1, e:'Archaea use ether bonds (R-O-R) joining branched isoprene chains to L-glycerol, resisting heat and acid.' },
+      { id:'mc2', t:1, q:'Why are Archaea naturally unaffected by lysozyme and penicillin?', o:['They have thick mycolic acids','They lack peptidoglycan; pseudomurein has beta-1,3 bonds and L-amino acids','They digest penicillin with 80S ribosomes','They lack plasma membranes'], a:1, e:'Lysozyme cleaves beta-1,4 NAG-NAM bonds and penicillin targets D-amino acid cross-links, neither of which occur in Archaea.' },
+      { id:'mc3', t:1, q:'How is the archaeal archaellum powered and assembled?', o:['Proton motive force; grows at tip','ATP hydrolysis; grows at base','Sodium gradient; hollow flagellin tube','Dynein motors; 9+2 microtubules'], a:1, e:'The solid archaellum adds subunits at its base and rotates via direct ATP hydrolysis.' },
+      { id:'mc4', t:1, q:'Which initiator amino acid starts translation in Bacteria vs. Archaea?', o:['Met in Bacteria; fMet in Archaea','Formylmethionine (fMet) in Bacteria; Methionine (Met) in Archaea','Alanine in both','fMet in both'], a:1, e:'Bacteria initiate with fMet, while Archaea and Eukarya initiate with unmodified Met.' },
+      { id:'mc5', t:1, q:'Which transcription factor guides archaeal RNA polymerase to promoters?', o:['Sigma-70 factor','TATA-binding protein (TBP)','Rho factor','DNA ligase'], a:1, e:'Archaeal multi-subunit RNAP uses eukaryotic-like TBP and TFB instead of bacterial sigma factors.' },
+      { id:'mc6', t:1, q:'Which metabolic process is strictly exclusive to Domain Archaea?', o:['Oxygenic photosynthesis','Methanogenesis','Aerobic respiration','Nitrogen fixation'], a:1, e:'Biological methanogenesis (using Coenzyme M and Factor F420) occurs solely in Archaea.' },
+      { id:'mc7', t:2, q:'Why must a bacterial smear air-dry completely before heat fixing?', o:['Water blocks crystal violet','Heating a wet smear boils water and ruptures cells','Air drying kills endospores','Heat fixing only works on Gram-negative cells'], a:1, e:'Boiling water on a wet slide lyses cells and distorts morphology.' },
+      { id:'mc8', t:2, q:'What is the role of Gram\'s iodine in the Gram stain?', o:['Primary basic stain','Mordant that forms an insoluble CV-I complex','Lipid solvent','Pink counterstain'], a:1, e:'Gram\'s iodine complexes with crystal violet to create a bulky CV-I precipitate trapped in thick peptidoglycan.' },
+      { id:'mc9', t:2, q:'Over-decolorizing a Gram stain with 95% ethanol for 2 minutes causes:', o:['Gram-negative cells to turn purple','Gram-positive cells to lose CV-I and appear falsely pink','All cells to turn green','Safranin to fail'], a:1, e:'Prolonged alcohol extracts CV-I from Gram-positive walls, letting them counterstain pink.' },
+      { id:'mc10', t:2, q:'Why do basic dyes like methylene blue bind bacterial cells directly?', o:['They carry negative chromophores','They carry positive chromophores attracted to negatively charged cell walls','They dissolve peptidoglycan','They bind only nuclei'], a:1, e:'Cationic (basic) dyes bind electrostatically to negatively charged bacterial envelopes.' },
+      { id:'mc11', t:2, q:'After a proper Gram stain, Staphylococcus aureus appears as:', o:['Pink rods in chains','Purple cocci in grape-like clusters','Pink spirilla','Colorless tetrads'], a:1, e:'S. aureus is a Gram-positive (purple) coccus arranged in clusters.' },
+      { id:'mc12', t:3, q:'Which enzyme protects hyperthermophilic archaeal DNA from melting above 80 C?', o:['DNA ligase','Reverse DNA gyrase','RNA primase','Telomerase'], a:1, e:'Reverse DNA gyrase introduces positive supercoils that prevent double-strand thermal melting.' },
+      { id:'mc13', t:3, q:'How do psychrophiles (<15 C) preserve membrane fluidity in freezing habitats?', o:['Rigid tetraether monolayers','Higher proportion of unsaturated and short branched lipids','Removing phospholipids','Adding cellulose'], a:1, e:'Unsaturated and short branched chains prevent tight lipid packing at low temperatures.' },
+      { id:'mc14', t:3, q:'How do extreme acidophiles (<pH 3) keep their cytoplasm near pH 6.5?', o:['Neutralizing the ocean','Proton-impermeable tetraether lipids, H+ efflux pumps, and inside-positive charge','Replacing water with glycerol','Allowing cytoplasm to drop to pH 1'], a:1, e:'Impermeable membranes block passive H+ influx while active pumps and positive interior charge repel protons.' },
+      { id:'mc15', t:3, q:'Extreme halophiles (>2.5 M NaCl) prevent plasmolysis via:', o:['Pumping water out','Accumulating molar intracellular K+ or compatible solutes plus acidic Asp/Glu proteins','Thick peptidoglycan','Forming endospores'], a:1, e:'Molar K+ (salt-in) or organic osmoprotectants balance external salinity while acidic surface proteins stay soluble.' },
+      { id:'mc16', t:3, q:'Which light-driven retinal proton pump generates ATP in Halobacterium salinarum?', o:['Chlorophyll a','Bacteriorhodopsin','Phycocyanin','Hemoglobin'], a:1, e:'Bacteriorhodopsin uses green light to pump protons without chlorophyll.' },
+      { id:'mc17', t:4, q:'What is the purpose of boiling dried hay in water when preparing a hay infusion?', o:['To permanently sterilize all jars','To leach soluble organic nutrients into the water','To saturate bottom water with O2','To precipitate all salts'], a:1, e:'Boiling releases sugars and amino acids that initiate the heterotrophic microbial food web.' },
+      { id:'mc18', t:4, q:'Which group blooms first (Days 1-3) in a newly inoculated hay infusion?', o:['Large predatory ciliates','Heterotrophic bacteria','Rotifers','Diatoms'], a:1, e:'Fast-dividing heterotrophic bacteria rapidly exploit dissolved organic carbon before grazers peak.' },
+      { id:'mc19', t:4, q:'Why does bacterial abundance decline around Days 4-7 in a hay infusion?', o:['Excess light kills them','Bacterivorous flagellates and small ciliates graze heavily on bacteria','Water evaporates','Bacteria turn into algae'], a:1, e:'Grazing by small flagellates and ciliates reduces bacterial numbers and drives succession.' },
+      { id:'mc20', t:4, q:'Where in a hay infusion jar are Euglena and aerobic Paramecium most abundant?', o:['Deep anoxic bottom sediment','Well-lit, oxygen-rich surface pellicle','Dry glass rim','Uniformly with no gradient'], a:1, e:'High O2 and light at the surface favor phototrophs and aerobes.' },
+      { id:'mc21', t:4, q:'What happens to dissolved oxygen near the bottom of a hay infusion during the bacterial bloom?', o:['It drops sharply due to aerobic respiration','It rises to 100%','It turns into methane immediately','It remains unchanged'], a:0, e:'Intense bacterial respiration depletes bottom O2, creating anoxic micro-habitats.' },
+      { id:'mc22', t:5, q:'Bacteria producing beta-lactamase resist penicillin via which mechanism?', o:['Active efflux','Enzymatic drug inactivation','Target modification','Reduced permeability'], a:1, e:'Beta-lactamases hydrolyze the beta-lactam ring, chemically destroying the antibiotic.' },
+      { id:'mc23', t:5, q:'MRSA resists methicillin by expressing altered PBP2a. This mechanism is:', o:['Decreased permeability','Target site modification','Enzymatic acetylation','Transduction'], a:1, e:'Altered PBP2a has low affinity for beta-lactams, allowing wall synthesis to continue.' },
+      { id:'mc24', t:5, q:'Which HGT process transfers R-plasmids directly cell-to-cell via a sex pilus?', o:['Transformation','Transduction','Conjugation','Binary fission'], a:2, e:'Conjugation uses a pilus to transfer plasmid DNA between bacterial cells.' },
+      { id:'mc25', t:5, q:'Gram-negative bacteria often reduce entry of hydrophilic carbapenems by:', o:['Mutating or downregulating outer-membrane porins','Building thicker peptidoglycan','Growing more flagella','Forming spores'], a:0, e:'Porin loss decreases membrane permeability to hydrophilic antibiotics.' },
+      { id:'mc26', t:5, q:'Why does stopping antibiotics early promote resistance?', o:['It mutates human cells','It leaves partially resistant survivors alive to multiply without competition','It turns drugs into sugars','It stops conjugation'], a:1, e:'Incomplete courses kill only the most susceptible bacteria, selecting for resistant mutants.' },
+      { id:'mc27', t:6, q:'Which molecule did Carl Woese sequence to define the Three Domains of Life?', o:['Peptidoglycan','Small-subunit rRNA (16S/18S rRNA)','Cholesterol','ATP synthase'], a:1, e:'SSU rRNA is universal and conserved enough to resolve deep evolutionary domains.' },
+      { id:'mc28', t:6, q:'On the universal phylogenetic tree, which two domains are sister clades?', o:['Bacteria and Archaea','Archaea and Eukarya','Bacteria and Eukarya','None'], a:1, e:'Archaea and Eukarya share a more recent common ancestor and informational machinery.' },
+      { id:'mc29', t:6, q:'Which trait is shared by Bacteria and Eukarya, but NOT Archaea?', o:['Peptidoglycan','Ester-linked unbranched fatty acid lipids','80S ribosomes','Methanogenesis'], a:1, e:'Both Bacteria and Eukarya use ester-linked fatty acids, whereas Archaea use ether-linked isoprenoids.' },
+      { id:'mc30', t:6, q:'Which trait is shared by Archaea and Eukarya, but NOT Bacteria?', o:['Nuclear envelope','Histones associated with DNA','Peptidoglycan','fMet initiation'], a:1, e:'Both Archaea and Eukarya wrap DNA around true histone proteins.' },
+      { id:'mc31', t:7, q:'Mitochondria originated via primary endosymbiosis from:', o:['Cyanobacteria','Aerobic alpha-proteobacteria','Methanogens','Spirochetes'], a:1, e:'16S rRNA homology places the mitochondrial ancestor within aerobic alpha-proteobacteria.' },
+      { id:'mc32', t:7, q:'Chloroplasts in plants and green/red algae originated from engulfed:', o:['Photosynthetic cyanobacteria','Extreme halophiles','Firmicutes','Amoebozoans'], a:0, e:'Primary plastids evolved from an engulfed oxygenic cyanobacterium.' },
+      { id:'mc33', t:7, q:'Why do plastids in Euglena and diatoms have 3 or 4 membranes?', o:['Secondary endosymbiosis (eukaryote engulfed a photosynthetic alga)','Extra peptidoglycan layers','Nuclear fusion','Loss of inner membrane'], a:0, e:'Secondary endosymbiosis adds host vacuole and engulfed algal membranes.' },
+      { id:'mc34', t:7, q:'Which organelle feature supports the Endosymbiotic Theory?', o:['80S ribosomes and linear DNA with histones','Circular naked DNA, 70S ribosomes, and autonomous binary fission','Single membrane of peptidoglycan','De novo assembly from Golgi'], a:1, e:'Mitochondria and chloroplasts retain circular DNA, 70S ribosomes, and binary fission.' },
+      { id:'mc35', t:8, q:'Which bacterial pathogen causes Bugtok disease in Philippine bananas?', o:['Rhizobium leguminosarum','Ralstonia solanacearum','Thermus aquaticus','Lactobacillus'], a:1, e:'Ralstonia solanacearum causes Bugtok disease in Philippine bananas and bacterial wilt.' },
+      { id:'mc36', t:8, q:'Which bacterium causes rice panicle blight in agriculture?', o:['Burkholderia glumae','Streptomyces','Anabaena','Nitrosomonas'], a:0, e:'Burkholderia glumae is the causative agent of bacterial panicle blight in rice.' },
+      { id:'mc37', t:8, q:'Which plant pathogen causes crown gall tumors and is used as a biotech T-DNA vector?', o:['Agrobacterium tumefaciens','Pectobacterium','Bacillus anthracis','Treponema'], a:0, e:'Agrobacterium tumefaciens transfers T-DNA from its Ti plasmid into plant cells.' },
+      { id:'mc38', t:8, q:'Robert Koch established postulates proving specific microbes cause disease while studying:', o:['Malaria and Chagas','Bacillus anthracis (anthrax) and tuberculosis','Bugtok disease','Methanogenesis'], a:1, e:'Koch developed pure culture plate techniques and oil immersion while proving anthrax and TB etiology.' },
+      { id:'mc39', t:9, q:'Which Excavata diplomonad has two equal-sized nuclei and reduced mitochondria called mitosomes?', o:['Giardia lamblia','Trichomonas vaginalis','Euglena','Paramecium'], a:0, e:'Giardia lamblia possesses two nuclei and non-aerobic mitosomes, causing giardiasis.' },
+      { id:'mc40', t:9, q:'Which Excavata parabasalid possesses hydrogenosomes and causes a common STI?', o:['Trichomonas vaginalis','Trypanosoma cruzi','Plasmodium falciparum','Amoeba proteus'], a:0, e:'Trichomonas vaginalis uses anaerobic hydrogenosomes to generate ATP and H2.' },
+      { id:'mc41', t:9, q:'How does Trypanosoma brucei evade the human immune system during sleeping sickness?', o:['Silica frustules','Antigenic variation (switching surface VSG coats)','Beta-lactamase secretion','Endospore formation'], a:1, e:'T. brucei repeatedly alters its surface glycoprotein coat via antigenic variation.' },
+      { id:'mc42', t:9, q:'Which apicomplexan alveolate in the SAR clade causes severe human malaria?', o:['Plasmodium falciparum','Paramecium caudatum','Trypanosoma cruzi','Giardia lamblia'], a:0, e:'Plasmodium falciparum is an apicomplexan (SAR Alveolate) transmitted by Anopheles mosquitoes.' }
+    ],
+
+    id: [
+      { id:'id1', t:1, q:'Identify the bacterial cell wall polymer made of NAG and NAM cross-linked by D-amino acids.', acc:['peptidoglycan','murein'], c:'Peptidoglycan (Murein)', e:'Peptidoglycan is unique to Domain Bacteria.' },
+      { id:'id2', t:1, q:'Identify the archaeal wall polymer containing NAG and NAT joined by beta-1,3 bonds.', acc:['pseudopeptidoglycan','pseudomurein'], c:'Pseudopeptidoglycan (Pseudomurein)', e:'Pseudomurein resists lysozyme and penicillin.' },
+      { id:'id3', t:1, q:'Identify the ATP-powered, base-growing motility appendage of Archaea.', acc:['archaellum','archaella','archaeal flagellum'], c:'Archaellum', e:'Archaella are solid filaments homologous to Type IV pili.' },
+      { id:'id4', t:1, q:'Identify the paracrystalline protein layer forming the cell wall of most Archaea.', acc:['s-layer','s layer','surface layer'], c:'S-layer', e:'S-layers are protective proteinaceous shells in Archaea.' },
+      { id:'id5', t:2, q:'Identify the primary purple dye used in Step 1 of the Gram stain.', acc:['crystal violet'], c:'Crystal violet', e:'Crystal violet stains all cells purple initially.' },
+      { id:'id6', t:2, q:'Identify the pink/red counterstain applied in Step 4 of the Gram stain.', acc:['safranin','safranine'], c:'Safranin', e:'Safranin stains decolorized Gram-negative bacteria pink.' },
+      { id:'id7', t:2, q:'Identify the heat procedure that kills smeared bacteria and adheres them to a glass slide.', acc:['heat fixation','heat fixing','heat-fixation','heat-fixing'], c:'Heat fixation', e:'Heat fixation coagulates proteins so cells adhere during rinsing.' },
+      { id:'id8', t:2, q:'Identify the toxic lipid anchor of Gram-negative outer membrane LPS.', acc:['lipid a'], c:'Lipid A', e:'Lipid A acts as an endotoxin triggering fever and shock.' },
+      { id:'id9', t:3, q:'Identify the enzyme in hyperthermophiles that introduces positive DNA supercoils.', acc:['reverse dna gyrase','reverse gyrase'], c:'Reverse DNA gyrase', e:'Positive supercoiling prevents thermal DNA denaturation.' },
+      { id:'id10', t:3, q:'Identify the light-driven retinal proton pump in Halobacterium salinarum.', acc:['bacteriorhodopsin'], c:'Bacteriorhodopsin', e:'Bacteriorhodopsin generates a proton gradient for ATP synthesis.' },
+      { id:'id11', t:3, q:'Identify the intracellular ion accumulated to molar levels by salt-in halophiles.', acc:['potassium','k+','potassium ion','potassium ions'], c:'Potassium (K+)', e:'Intracellular K+ balances external NaCl osmotic pressure.' },
+      { id:'id12', t:4, q:'Identify the oxygen-rich surface film in a hay infusion where aerobes gather.', acc:['pellicle','surface pellicle'], c:'Surface pellicle', e:'High O2 and light at the pellicle attract aerobes and Euglena.' },
+      { id:'id13', t:4, q:'Identify the slipper-shaped ciliate commonly observed grazing bacteria in hay infusions.', acc:['paramecium'], c:'Paramecium', e:'Paramecium is a classic bacterivorous ciliate in freshwater microcosms.' },
+      { id:'id14', t:5, q:'Identify the HGT process where a bacteriophage transfers bacterial DNA.', acc:['transduction','generalized transduction','specialized transduction'], c:'Transduction', e:'Transduction is virus-mediated gene transfer.' },
+      { id:'id15', t:5, q:'Identify the HGT process where bacteria take up naked DNA from the environment.', acc:['transformation'], c:'Transformation', e:'Competent cells absorb free DNA during transformation.' },
+      { id:'id16', t:5, q:'Identify the enzyme class that inactivates penicillins by cleaving the beta-lactam ring.', acc:['beta-lactamase','beta lactamase','penicillinase','beta-lactamases'], c:'Beta-lactamase (Penicillinase)', e:'Beta-lactamases hydrolyze beta-lactam antibiotics.' },
+      { id:'id17', t:6, q:'Identify the biologist who established the Three-Domain System using rRNA.', acc:['carl woese','woese'], c:'Carl Woese', e:'Carl Woese discovered Archaea via 16S rRNA sequencing.' },
+      { id:'id18', t:6, q:'Identify the acronym for the Last Universal Common Ancestor.', acc:['luca'], c:'LUCA', e:'LUCA sits at the root of Bacteria, Archaea, and Eukarya.' },
+      { id:'id19', t:7, q:'Identify the biologist who championed the modern Endosymbiotic Theory.', acc:['lynn margulis','margulis'], c:'Lynn Margulis', e:'Lynn Margulis substantiated the prokaryotic origin of mitochondria and plastids.' },
+      { id:'id20', t:7, q:'Identify the endosymbiosis type where a eukaryote engulfs a photosynthetic alga.', acc:['secondary endosymbiosis'], c:'Secondary endosymbiosis', e:'Secondary endosymbiosis produces 3-4 membrane plastids.' },
+      { id:'id21', t:8, q:'Identify the heat-stable DNA polymerase from Thermus aquaticus used in PCR.', acc:['taq polymerase','taq dna polymerase','taq'], c:'Taq DNA polymerase', e:'Taq polymerase withstands 95 C PCR denaturation cycles.' },
+      { id:'id22', t:8, q:'Identify the legume root-nodule bacterium that fixes atmospheric N2.', acc:['rhizobium'], c:'Rhizobium', e:'Rhizobium converts N2 into plant-usable ammonia.' },
+      { id:'id23', t:8, q:'Identify the plant pathogen that causes soft rot in vegetables.', acc:['pectobacterium','pectobacterium carotovorum'], c:'Pectobacterium', e:'Pectobacterium secretes pectinases that macerate plant tissues.' },
+      { id:'id24', t:9, q:'Identify the kinetoplastid parasite that causes Chagas disease.', acc:['trypanosoma cruzi','t cruzi'], c:'Trypanosoma cruzi', e:'T. cruzi is an Excavata kinetoplastid transmitted by kissing bugs.' },
+      { id:'id25', t:9, q:'Identify the reduced mitochondrial organelles found in Giardia lamblia.', acc:['mitosome','mitosomes'], c:'Mitosomes', e:'Mitosomes lack an electron transport chain and cannot use oxygen.' },
+      { id:'id26', t:9, q:'Identify the specialized N2-fixing cells in filamentous cyanobacteria like Anabaena.', acc:['heterocyst','heterocysts'], c:'Heterocysts', e:'Heterocysts exclude oxygen to protect nitrogenase.' }
+    ],
+
+    odd: [
+      { id:'odd1', t:1, q:'Select the trait that does NOT belong to Domain Archaea:', items:['Ether-linked branched lipids','Peptidoglycan with D-amino acids','Methionine (Met) initiator','Complex RNAP with TBP'], a:1, e:'Peptidoglycan is strictly exclusive to Bacteria.' },
+      { id:'odd2', t:1, q:'Select the trait that does NOT belong to Domain Bacteria:', items:['Ester-linked fatty acids','H+-driven flagellum','Methanogenesis with Coenzyme M','70S ribosomes sensitive to streptomycin'], a:2, e:'Methanogenesis occurs exclusively in Archaea.' },
+      { id:'odd3', t:2, q:'Select the reagent NOT used in the 4-step Gram stain:', items:['Crystal violet','Gram\'s iodine','Malachite green','Safranin'], a:2, e:'Malachite green is an endospore stain, not a Gram stain reagent.' },
+      { id:'odd4', t:2, q:'Select the dye that is NOT a basic (cationic) stain:', items:['Methylene blue','Crystal violet','Safranin','Nigrosin (India ink)'], a:3, e:'Nigrosin is an acidic (anionic) negative stain.' },
+      { id:'odd5', t:2, q:'Select the feature that does NOT describe Gram-negative bacteria:', items:['Thin peptidoglycan layer','Outer LPS membrane','Thick teichoic acid wall','Pink after safranin'], a:2, e:'Thick peptidoglycan with teichoic acids defines Gram-positive bacteria.' },
+      { id:'odd6', t:3, q:'Select the adaptation NOT used by hyperthermophiles (>80 C):', items:['Tetraether lipid monolayers','Reverse DNA gyrase','High unsaturated fatty acids for cold fluidity','Thermosome chaperonins'], a:2, e:'Unsaturated fatty acids are a psychrophile (cold) adaptation.' },
+      { id:'odd7', t:3, q:'Select the organism that is NOT an archaeal extremophile:', items:['Pyrolobus fumarii','Halobacterium salinarum','Picrophilus torridus','Escherichia coli'], a:3, e:'E. coli is a mesophilic Gram-negative bacterium.' },
+      { id:'odd8', t:4, q:'Select the organism NOT found in a freshwater hay infusion:', items:['Paramecium','Euglena','Amoeba proteus','Halobacterium salinarum'], a:3, e:'Halobacterium requires >2.5 M NaCl brine and lyses in freshwater.' },
+      { id:'odd9', t:4, q:'Select what does NOT decrease at the bottom during the initial hay infusion bloom:', items:['Dissolved O2','Soluble hay sugars','pH (acidifies)','Heterotrophic bacterial count'], a:3, e:'Bacterial count surges exponentially while O2, sugars, and pH fall.' },
+      { id:'odd10', t:5, q:'Select what is NOT a biochemical mechanism of antibiotic resistance:', items:['Beta-lactamase hydrolysis','Active efflux pumps','Heat fixation of slides','Target site modification (PBP2a)'], a:2, e:'Heat fixation is a microscopy step, not a resistance mechanism.' },
+      { id:'odd11', t:5, q:'Select the process that is NOT Horizontal Gene Transfer (HGT):', items:['Conjugation','Transformation','Transduction','Binary fission'], a:3, e:'Binary fission is vertical cell division, not horizontal transfer.' },
+      { id:'odd12', t:5, q:'Select the practice that does NOT accelerate AMR:', items:['Antibiotics for viral colds','Stopping prescriptions early','Livestock growth-promoter misuse','Completing targeted prescribed courses'], a:3, e:'Targeted, completed therapy minimizes selection of resistant mutants.' },
+      { id:'odd13', t:6, q:'Select the trait NOT found in Domain Eukarya:', items:['Membrane-bound nucleus','80S cytoplasmic ribosomes','Peptidoglycan cell wall','Histones bound to DNA'], a:2, e:'Peptidoglycan is exclusive to Bacteria.' },
+      { id:'odd14', t:6, q:'Select the trait NOT shared by Archaea and Eukarya:', items:['True histones','Methionine (Met) initiation','Complex multi-subunit RNAP','Ether-linked branched lipids'], a:3, e:'Ether-linked lipids are unique to Archaea; Eukarya use ester lipids.' },
+      { id:'odd15', t:7, q:'Select the trait that does NOT support Endosymbiotic Theory:', items:['Circular organelle DNA','70S organelle ribosomes','Autonomous binary fission','Nuclear spliceosomal introns'], a:3, e:'Spliceosomal introns in linear DNA belong to the eukaryotic host nucleus.' },
+      { id:'odd16', t:7, q:'Select the organelle that did NOT arise via endosymbiosis:', items:['Mitochondrion','Chloroplast','Golgi apparatus','Red algal plastid'], a:2, e:'The Golgi evolved via endomembrane infolding, not endosymbiosis.' },
+      { id:'odd17', t:8, q:'Select the microbe NOT involved in the Nitrogen Cycle:', items:['Rhizobium','Nitrosomonas','Nitrobacter','Plasmodium falciparum'], a:3, e:'Plasmodium is a malaria parasite, not a nitrogen-cycling bacterium.' },
+      { id:'odd18', t:8, q:'Select the organism that is NOT a bacterial plant pathogen:', items:['Ralstonia solanacearum','Burkholderia glumae','Pectobacterium','Lactobacillus bulgaricus'], a:3, e:'Lactobacillus is a beneficial dairy fermenter, not a plant pathogen.' },
+      { id:'odd19', t:9, q:'Select the protist NOT in the SAR Clade:', items:['Paramecium','Plasmodium falciparum','Diatoms','Giardia lamblia'], a:3, e:'Giardia lamblia belongs to Excavata, not SAR.' },
+      { id:'odd20', t:9, q:'Select the protist NOT in Supergroup Excavata:', items:['Giardia lamblia','Trichomonas vaginalis','Trypanosoma brucei','Amoeba proteus'], a:3, e:'Amoeba proteus belongs to Unikonta (Amoebozoa).' },
+      { id:'odd21', t:9, q:'Select the protist NOT in Archaeplastida:', items:['Porphyra (red alga)','Volvox (green alga)','Ulva (green alga)','Foraminiferans (Rhizaria)'], a:3, e:'Foraminiferans belong to the SAR Clade (Rhizaria).' },
+      { id:'odd22', t:9, q:'Select the genus that is NOT Gram-positive:', items:['Bacillus','Clostridium','Streptomyces','Escherichia coli'], a:3, e:'E. coli is a Gram-negative Proteobacterium.' }
+    ],
+
+    sr: [
+      { id:'sr1', t:1, q:'Compare Bacteria and Archaea across FOUR parts of Lesson 7.2 (cell wall, membrane lipids, motility, and transcription/translation).', model:'Cell Wall: Bacteria have peptidoglycan (NAG+NAM, beta-1,4, D-AA); Archaea lack peptidoglycan and use pseudomurein (beta-1,3, L-AA) or S-layers. Lipids: Bacteria use ester-linked unbranched bilayers; Archaea use ether-linked branched phytanyl bilayers/tetraether monolayers. Motility: Bacterial flagella are hollow, tip-growing, H+-driven; archaella are solid, base-growing, ATP-driven. Transcription/Translation: Bacteria use 4-subunit RNAP + sigma + fMet; Archaea use 10-14 subunit RNAP + TBP + Met.', rubric:['Contrasts cell walls (1.25 pts)','Contrasts membrane lipids (1.25 pts)','Contrasts flagella vs archaella (1.25 pts)','Contrasts RNAP/translation initiation (1.25 pts)'] },
+      { id:'sr2', t:1, q:'Explain why archaeal cell envelopes resist lysozyme, penicillin, and boiling temperatures far better than typical bacterial envelopes.', model:'Lysozyme cleaves beta-1,4 NAG-NAM bonds and penicillin blocks D-Ala-D-Ala cross-links in bacterial peptidoglycan. Archaeal pseudomurein uses beta-1,3 bonds and L-amino acids (or protein S-layers), making them immune. At boiling heat, archaeal ether bonds resist hydrolysis and covalent tetraether monolayers cannot peel apart like ester bilayers.', rubric:['Explains lysozyme & penicillin resistance (2.5 pts)','Explains ether bond & tetraether monolayer heat stability (2.5 pts)'] },
+      { id:'sr3', t:2, q:'Explain all four reagent steps of the Gram stain, why Gram+ cells stay purple while Gram- cells turn pink, and one common staining error.', model:'1) Crystal violet stains all cells purple. 2) Gram\'s iodine (mordant) forms bulky insoluble CV-I. 3) 95% ethanol dehydrates thick Gram+ peptidoglycan to trap CV-I (purple), while dissolving Gram- outer LPS membrane and leaching CV-I out of thin peptidoglycan (colorless). 4) Safranin stains colorless Gram- cells pink. Error: over-decolorizing washes CV-I out of Gram+ cells (false Gram-).', rubric:['Names all 4 reagents & roles (1.5 pts)','Explains Gram+ vs Gram- decolorization mechanism (2.5 pts)','Explains valid error & outcome (1 pt)'] },
+      { id:'sr4', t:2, q:'Explain the purpose of smear air-drying and heat fixation, and contrast basic vs. acidic dyes in simple staining.', model:'Air-drying prevents water from boiling and lysing cells during heating; heat fixation kills microbes, coagulates surface proteins so cells adhere to glass during rinsing, and preserves cell shape. Basic dyes (methylene blue) have positively charged chromophores that bind negatively charged cell walls directly, whereas acidic dyes (nigrosin) are repelled and stain the background.', rubric:['Explains air-drying & heat fixation purposes (2.5 pts)','Contrasts basic (cationic) vs acidic (anionic) dyes (2.5 pts)'] },
+      { id:'sr5', t:3, q:'Organize and explain archaeal adaptations to (a) extreme heat (>80 C), (b) extreme acidity (<pH 3), and (c) extreme salinity (>2.5 M NaCl).', model:'(a) Heat: tetraether monolayers prevent melting, reverse DNA gyrase adds positive supercoils, salt bridges & thermosomes stabilize proteins. (b) Acid: cyclopentane tetraether lipids block passive H+ entry, active H+ efflux pumps & inside-positive charge maintain cytoplasmic pH ~6.5. (c) Salinity: salt-in K+ accumulation (or compatible solutes like ectoine) prevents plasmolysis while acidic Asp/Glu surface proteins bind hydration shells.', rubric:['Hyperthermophile adaptations (2 pts)','Acidophile adaptations (1.5 pts)','Halophile adaptations (1.5 pts)'] },
+      { id:'sr6', t:3, q:'Contrast psychrophilic (<15 C) and methanogenic archaea in terms of their habitats, physiological adaptations, and ecological importance.', model:'Psychrophiles inhabit polar seas/glaciers using unsaturated/short branched lipids for fluidity, antifreeze proteins, and flexible cold-active enzymes, driving cold-ocean nutrient cycling. Methanogens are strict anaerobes in wetlands, landfills, and ruminant guts that reduce CO2 with H2 to CH4 using Coenzyme M and Factor F420, driving global carbon cycling and biogas production.', rubric:['Explains psychrophile adaptations & role (2.5 pts)','Explains methanogen pathway, cofactors & role (2.5 pts)'] },
+      { id:'sr7', t:4, q:'Trace the ecological succession in a hay infusion over 2-3 weeks and explain how O2, light, and nutrient gradients shape vertical zonation.', model:'Boiled hay releases organic nutrients fueling a heterotrophic bacterial bloom (Days 1-3) that depletes bottom O2 and lowers pH. Small flagellates graze bacteria next (Days 4-6), followed by ciliates like Paramecium/Vorticella (Days 7-12), and finally amoebae, rotifers, and phototrophs (Euglena, diatoms) as water clears. Vertically, high-O2/high-light surface pellicles host aerobes and Euglena, mid-water hosts ciliates, and anoxic sediment hosts anaerobes and Amoeba.', rubric:['Explains nutrient leaching & bacterial bloom (1.5 pts)','Traces full trophic succession sequence (2 pts)','Links vertical O2/light gradients to zonation (1.5 pts)'] },
+      { id:'sr8', t:5, q:'Explain THREE biochemical mechanisms of antibiotic resistance, how HGT spreads resistance, and TWO human drivers of AMR.', model:'Mechanisms: (1) Enzymatic inactivation (beta-lactamases cleaving penicillins); (2) Active efflux pumps expelling drugs; (3) Target modification (PBP2a in MRSA); (4) Reduced permeability via porin loss. HGT spreads R-plasmids/genes across species via conjugation (pilus), transformation (naked DNA), and transduction (phages). Drivers: overprescription for viral illnesses, stopping prescriptions early, agricultural livestock overuse.', rubric:['Explains 3 biochemical mechanisms (2.25 pts)','Explains HGT routes (1.5 pts)','Names 2 human drivers (1.25 pts)'] },
+      { id:'sr9', t:6, q:'Distinguish Bacteria, Archaea, and Eukarya across structure, genetics, and physiology, and explain why Archaea are closer to Eukarya.', model:'Bacteria and Archaea are prokaryotic (no nucleus/organelles, 70S ribosomes); Eukarya have a nucleus, organelles, linear chromosomes, and 80S ribosomes. Bacteria uniquely have peptidoglycan and fMet; Archaea uniquely have ether-linked branched lipids and methanogenesis. 16S/18S rRNA shows Archaea and Eukarya are sister clades sharing histones, complex multi-subunit RNAP with TBP, and Met initiation.', rubric:['Contrasts cellular structure across 3 domains (2 pts)','Contrasts genetics/physiology (1.5 pts)','Explains Archaea-Eukarya sister relationship (1.5 pts)'] },
+      { id:'sr10', t:7, q:'Explain primary vs. secondary endosymbiosis, give FOUR lines of supporting evidence, and state why endosymbiosis transformed eukaryotic evolution.', model:'Primary endosymbiosis: host engulfed aerobic alpha-proteobacterium (2-membrane mitochondrion) and cyanobacterium (2-membrane chloroplast). Secondary: heterotrophic eukaryote engulfed red/green alga (3-4 membrane plastids in Euglena/diatoms). Evidence: double membranes (bacterial inner cardiolipin), circular naked DNA, 70S ribosomes sensitive to chloramphenicol, autonomous binary fission, 16S rRNA homology. Significance: high aerobic ATP yield enabled large genomes and multicellularity.', rubric:['Distinguishes primary vs secondary + ancestors (1.5 pts)','Lists 4 valid evidences (2 pts)','Explains evolutionary significance (1.5 pts)'] },
+      { id:'sr11', t:8, q:'Explain Robert Koch\'s contributions to microbiology and describe two major industrial/biotech applications of microorganisms.', model:'Robert Koch formulated Koch\'s Postulates to prove specific microbes cause specific diseases (anthrax via Bacillus anthracis and tuberculosis), pioneering solid-media pure culture plate techniques and oil-immersion microscopy. Biotech applications include recombinant E. coli producing human insulin, Taq polymerase from Thermus aquaticus enabling PCR, bacterial CRISPR-Cas9 gene editing, Streptomyces antibiotics, and methanogen biogas.', rubric:['Explains Koch\'s postulates, anthrax/TB & pure culture (2.5 pts)','Explains 2 specific biotech/industrial applications (2.5 pts)'] },
+      { id:'sr12', t:8, q:'Discuss BOTH beneficial agricultural microbes (Nitrogen cycle) and destructive bacterial plant pathogens (including Philippine banana Bugtok disease).', model:'Beneficial: Rhizobium fixes atmospheric N2 into ammonia in legume nodules; Nitrosomonas and Nitrobacter perform nitrification; decomposers recycle soil nutrients. Pathogens: Ralstonia solanacearum causes Bugtok disease in Philippine bananas; Burkholderia glumae causes rice panicle blight; Pectobacterium causes soft rot; Agrobacterium tumefaciens causes crown gall tumors (and is harnessed as a plant biotech T-DNA vector).', rubric:['Explains Nitrogen cycle roles (2.5 pts)','Explains Ralstonia (Bugtok) and other plant pathogens (2.5 pts)'] },
+      { id:'sr13', t:9, q:'Compare the three major Excavata clades (Diplomonads, Parabasalids, Euglenozoans) with specific examples and unique cellular/clinical traits.', model:'Diplomonads (e.g., Giardia lamblia) have two equal-sized nuclei and reduced mitochondria called mitosomes, causing giardiasis. Parabasalids (e.g., Trichomonas vaginalis) possess anaerobic hydrogenosomes and cause trichomoniasis. Euglenozoans include mixotrophic Euglena and parasitic kinetoplastids: Trypanosoma brucei (African sleeping sickness, evades immunity via antigenic variation) and Trypanosoma cruzi (Chagas disease).', rubric:['Diplomonads + Giardia + mitosomes/2 nuclei (1.7 pts)','Parabasalids + Trichomonas + hydrogenosomes (1.6 pts)','Euglenozoans + Euglena/Trypanosoma + antigenic variation (1.7 pts)'] },
+      { id:'sr14', t:9, q:'Compare the three subgroups of the SAR Clade (Stramenopiles, Alveolates, Rhizarians) with diagnostic traits and representative organisms.', model:'Stramenopiles have hairy/smooth flagella and include silica-walled diatoms (major marine O2 producers) and giant brown algae (kelp). Alveolates have membrane-bound alveoli beneath the plasma membrane and include dinoflagellates (red tides), apicomplexans (Plasmodium falciparum causing malaria), and ciliates (Paramecium with macro/micronuclei). Rhizarians have threadlike pseudopodia and include CaCO3-shelled foraminiferans.', rubric:['Stramenopiles trait & examples (1.7 pts)','Alveolates trait & examples (1.7 pts)','Rhizarians trait & examples (1.6 pts)'] },
+      { id:'sr15', t:9, q:'Compare Archaeplastida and Unikonta, naming their defining traits, representative protists, and evolutionary connections to plants, fungi, and animals.', model:'Archaeplastida possess primary endosymbiotic plastids (2 membranes) and include red algae (Porphyra with phycoerythrin) and green algae (Chlamydomonas, Volvox, Ulva), which gave rise directly to land plants. Unikonta includes Amoebozoans (blunt lobose pseudopodia: Amoeba proteus, Entamoeba, slime molds) and Opisthokonts (single posterior flagellum: choanoflagellates, fungi, and animals—choanoflagellates are sister to animals).', rubric:['Archaeplastida traits, algae & plant link (2.5 pts)','Unikonta (Amoebozoa + Opisthokonta) traits & animal/fungi link (2.5 pts)'] }
+    ]
+  };
+
+  /* =========================================================================
+     4. EXAM ENGINE (72 ITEMS = 100 PTS)
+     ========================================================================= */
+  let examAttempt = 0;
+  let exData = { mc: [], id: [], odd: [], sr: [] };
+  let exState = {};
+  let exTimer = null;
+  let exSecs = 0;
+
+  function generateNewExam() {
+    examAttempt++;
+    exData = {
+      mc: shuffle(BANK.mc).slice(0, 30),
+      id: shuffle(BANK.id).slice(0, 20),
+      odd: shuffle(BANK.odd).slice(0, 15),
+      sr: shuffle(BANK.sr).slice(0, 7)
+    };
+    exState = { sub: false, mc: {}, id: {}, idOv: {}, odd: {}, sr: {}, srPts: {} };
+
+    document.getElementById('exam-attempt-lbl').textContent = 'Attempt #' + examAttempt;
+    document.getElementById('exam-results').classList.add('hidden');
+    document.getElementById('exam-submit-bar').classList.remove('hidden');
+
+    clearInterval(exTimer);
+    const mins = parseInt(document.getElementById('exam-timer-select').value, 10) || 0;
+    const tDisp = document.getElementById('exam-timer-disp');
+    if (mins > 0) {
+      exSecs = mins * 60;
+      tDisp.classList.remove('hidden', 'warn');
+      renderExamTimer();
+      exTimer = setInterval(function() {
+        exSecs--;
+        renderExamTimer();
+        if (exSecs <= 0) {
+          clearInterval(exTimer);
+          if (!exState.sub) submitExam();
+        }
+      }, 1000);
+    } else {
+      tDisp.classList.add('hidden');
+    }
+
+    renderExam();
+    updateExamProgress();
+  }
+
+  function renderExamTimer() {
+    const s = Math.max(0, exSecs);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    const el = document.getElementById('exam-timer-disp');
+    el.textContent = String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    if (s <= 300) el.classList.add('warn');
+  }
+
+  function updateExamProgress() {
+    let n = 0;
+    exData.mc.forEach(function(q) { if (exState.mc[q.id] !== undefined) n++; });
+    exData.id.forEach(function(q) { if ((exState.id[q.id] || '').trim()) n++; });
+    exData.odd.forEach(function(q) { if (exState.odd[q.id] !== undefined) n++; });
+    exData.sr.forEach(function(q) { if ((exState.sr[q.id] || '').trim()) n++; });
+    document.getElementById('exam-progress-text').textContent = n + ' / 72 answered';
+    document.getElementById('exam-progress-fill').style.width = Math.round((n / 72) * 100) + '%';
+  }
+
+  function renderExam() {
+    const sub = exState.sub;
+    let html = '';
+
+    // Part I: MC (30 x 1 = 30)
+    html += '<div id="exam-p1" class="part-card"><div class="part-head"><span class="badge">Part I &bull; 30 Points (30 &times; 1 pt)</span><h3>Multiple Choice</h3><p>Select the single best answer.</p></div>';
+    exData.mc.forEach(function(q, i) {
+      const sel = exState.mc[q.id];
+      const cls = sub ? (sel === q.a ? 'correct' : 'incorrect') : '';
+      html += '<div class="q-card ' + cls + '"><div class="q-top"><p class="q-text">' + (i + 1) + '. ' + escHtml(q.q) + '</p><span class="q-tag">Pointer ' + q.t + '</span></div><div class="opt-list">';
+      q.o.forEach(function(opt, oi) {
+        let bCls = '';
+        if (sub) { if (oi === q.a) bCls = 'ans-ok'; else if (sel === oi) bCls = 'ans-bad'; }
+        else if (sel === oi) bCls = 'selected';
+        html += '<button type="button" class="opt-btn ' + bCls + '" data-ex-mc="' + q.id + '" data-idx="' + oi + '"' + (sub ? ' disabled' : '') + '><strong>' + String.fromCharCode(65 + oi) + '.</strong><span>' + escHtml(opt) + '</span></button>';
+      });
+      html += '</div>';
+      if (sub) {
+        html += '<div class="fb-box"><strong style="color:' + (sel === q.a ? 'var(--emerald-700)' : 'var(--rose-700)') + ';">' + (sel === q.a ? 'Correct (1/1 pt): ' : 'Incorrect (0/1 pt): ') + '</strong>' + escHtml(q.e) + '</div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+
+    // Part II: ID (20 x 1 = 20)
+    html += '<div id="exam-p2" class="part-card"><div class="part-head"><span class="badge">Part II &bull; 20 Points (20 &times; 1 pt)</span><h3>Identification</h3><p>Type the exact term, organism, or reagent.</p></div>';
+    exData.id.forEach(function(q, i) {
+      const val = exState.id[q.id] || '';
+      const ok = isIdMatch(q, val, exState.idOv[q.id]);
+      const cls = sub ? (ok ? 'correct' : 'incorrect') : '';
+      html += '<div class="q-card ' + cls + '"><div class="q-top"><p class="q-text">' + (i + 31) + '. ' + escHtml(q.q) + '</p><span class="q-tag">Pointer ' + q.t + '</span></div>';
+      html += '<input type="text" class="text-in" data-ex-id="' + q.id + '" value="' + escHtml(val) + '" placeholder="Type your answer..."' + (sub ? ' disabled' : '') + '>';
+      if (sub) {
+        html += '<div class="fb-box"><div class="row" style="justify-content:space-between;margin-bottom:0.3rem;"><span><strong style="color:' + (ok ? 'var(--emerald-700)' : 'var(--rose-700)') + ';">' + (ok ? 'Correct (1/1 pt)' : 'Incorrect (0/1 pt)') + '</strong> &bull; Answer: <strong>' + escHtml(q.c) + '</strong></span>';
+        if (!ok) html += '<button type="button" class="btn btn-dark btn-sm" data-ex-ov="' + q.id + '">Override as Correct</button>';
+        html += '</div><div>' + escHtml(q.e) + '</div></div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+
+    // Part III: Odd One Out (15 x 1 = 15)
+    html += '<div id="exam-p3" class="part-card"><div class="part-head"><span class="badge">Part III &bull; 15 Points (15 &times; 1 pt)</span><h3>Odd One Out</h3><p>Click the item that does NOT belong with the other three.</p></div>';
+    exData.odd.forEach(function(q, i) {
+      const sel = exState.odd[q.id];
+      const cls = sub ? (sel === q.a ? 'correct' : 'incorrect') : '';
+      html += '<div class="q-card ' + cls + '"><div class="q-top"><p class="q-text">' + (i + 51) + '. ' + escHtml(q.q) + '</p><span class="q-tag">Pointer ' + q.t + '</span></div><div class="odd-grid">';
+      q.items.forEach(function(it, ii) {
+        let bCls = '';
+        if (sub) { if (ii === q.a) bCls = 'ans-ok'; else if (sel === ii) bCls = 'ans-bad'; }
+        else if (sel === ii) bCls = 'selected';
+        html += '<button type="button" class="opt-btn ' + bCls + '" data-ex-odd="' + q.id + '" data-idx="' + ii + '"' + (sub ? ' disabled' : '') + '><strong>' + String.fromCharCode(65 + ii) + '.</strong><span>' + escHtml(it) + '</span></button>';
+      });
+      html += '</div>';
+      if (sub) {
+        html += '<div class="fb-box"><strong style="color:' + (sel === q.a ? 'var(--emerald-700)' : 'var(--rose-700)') + ';">' + (sel === q.a ? 'Correct (1/1 pt): ' : 'Incorrect (0/1 pt): ') + '</strong>' + escHtml(q.e) + '</div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+
+    // Part IV: Short Response (7 x 5 = 35)
+    html += '<div id="exam-p4" class="part-card"><div class="part-head"><span class="badge">Part IV &bull; 35 Points (7 &times; 5 pts)</span><h3>Short Response</h3><p>Write a thorough explanation, then self-score (0&ndash;5 pts) against the rubric after submitting.</p></div>';
+    exData.sr.forEach(function(q, i) {
+      const val = exState.sr[q.id] || '';
+      const pts = exState.srPts[q.id] !== undefined ? exState.srPts[q.id] : 0;
+      html += '<div class="q-card"><div class="q-top"><p class="q-text">' + (i + 66) + '. ' + escHtml(q.q) + '</p><span class="q-tag">Pointer ' + q.t + '</span></div>';
+      html += '<textarea class="area-in" data-ex-sr="' + q.id + '" placeholder="Write your scientific explanation..."' + (sub ? ' disabled' : '') + '>' + escHtml(val) + '</textarea>';
+      if (sub) {
+        html += '<div class="fb-box"><div style="margin-bottom:0.45rem;"><strong style="color:var(--indigo-600);">Model Answer:</strong> ' + escHtml(q.model) + '</div>';
+        html += '<div><strong>Rubric Checklist:</strong><ul style="margin:0.25rem 0 0;padding-left:1.2rem;">';
+        q.rubric.forEach(function(r) { html += '<li>' + escHtml(r) + '</li>'; });
+        html += '</ul></div><div class="sr-bar"><strong style="font-size:0.78rem;margin-right:0.25rem;">Self-Score (' + pts + '/5):</strong>';
+        for (let p = 0; p <= 5; p++) {
+          html += '<button type="button" class="sr-pt ' + (pts === p ? 'active' : '') + '" data-ex-srpt="' + q.id + '" data-pts="' + p + '">' + p + ' pt' + (p === 1 ? '' : 's') + '</button>';
+        }
+        html += '</div></div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+
+    document.getElementById('exam-mount').innerHTML = html;
+  }
+
+  function submitExam() {
+    exState.sub = true;
+    clearInterval(exTimer);
+    exData.sr.forEach(function(q) {
+      if (exState.srPts[q.id] === undefined) {
+        const len = (exState.sr[q.id] || '').trim().length;
+        exState.srPts[q.id] = len >= 140 ? 4 : (len >= 60 ? 2 : (len >= 15 ? 1 : 0));
+      }
+    });
+    calcExamScore();
+    renderExam();
+    document.getElementById('exam-results').classList.remove('hidden');
+    document.getElementById('exam-submit-bar').classList.add('hidden');
+    jumpToSection('exam-results');
+  }
+
+  function calcExamScore() {
+    let mc = 0, id = 0, odd = 0, sr = 0;
+    const stats = {};
+    for (let t = 1; t <= 9; t++) stats[t] = { e: 0, m: 0 };
+
+    exData.mc.forEach(function(q) { stats[q.t].m += 1; if (exState.mc[q.id] === q.a) { mc += 1; stats[q.t].e += 1; } });
+    exData.id.forEach(function(q) { stats[q.t].m += 1; if (isIdMatch(q, exState.id[q.id], exState.idOv[q.id])) { id += 1; stats[q.t].e += 1; } });
+    exData.odd.forEach(function(q) { stats[q.t].m += 1; if (exState.odd[q.id] === q.a) { odd += 1; stats[q.t].e += 1; } });
+    exData.sr.forEach(function(q) { const p = exState.srPts[q.id] || 0; stats[q.t].m += 5; sr += p; stats[q.t].e += p; });
+
+    const total = mc + id + odd + sr;
+    const grade = total >= 90 ? 'A (Excellent)' : total >= 80 ? 'B (Proficient)' : total >= 70 ? 'C (Passing)' : total >= 60 ? 'D (Needs Review)' : 'F (Review Pointers)';
+    document.getElementById('ex-mc').textContent = mc + ' / 30';
+    document.getElementById('ex-id').textContent = id + ' / 20';
+    document.getElementById('ex-odd').textContent = odd + ' / 15';
+    document.getElementById('ex-sr').textContent = sr + ' / 35';
+    document.getElementById('ex-total').textContent = total + ' / 100';
+    document.getElementById('ex-pct').textContent = total + '%';
+    document.getElementById('ex-grade').textContent = grade;
+
+    let mHtml = '';
+    for (let t = 1; t <= 9; t++) {
+      const st = stats[t];
+      const pct = st.m > 0 ? Math.round((st.e / st.m) * 100) : 0;
+      const col = pct >= 80 ? 'var(--emerald-600)' : pct >= 60 ? 'var(--amber-600)' : 'var(--rose-600)';
+      mHtml += '<div class="m-card"><div style="font-weight:800;color:var(--slate-900);">' + escHtml(TOPICS[t]) + '</div>'
+        + '<div style="margin-top:0.15rem;color:var(--slate-700);">' + st.e + ' / ' + st.m + ' pts (<strong>' + pct + '%</strong>)</div>'
+        + '<div class="m-bar-bg"><div class="m-bar-fill" style="width:' + pct + '%;background:' + col + ';"></div></div></div>';
+    }
+    document.getElementById('ex-mastery').innerHTML = mHtml;
+  }
+
+  /* =========================================================================
+     5. QUIZ ENGINE (CUSTOMIZABLE DRILL)
+     ========================================================================= */
+  let qzSession = 0;
+  let qzItems = [];
+  let qzState = {};
+
+  function generateNewQuiz() {
+    const useMC = document.getElementById('qf-mc').checked;
+    const useID = document.getElementById('qf-id').checked;
+    const useOdd = document.getElementById('qf-odd').checked;
+    const useSR = document.getElementById('qf-sr').checked;
+    const ptrVal = document.getElementById('qf-ptr').value;
+    const count = parseInt(document.getElementById('qf-count').value, 10) || 10;
+    const notice = document.getElementById('quiz-notice');
+
+    let pool = [];
+    if (useMC) BANK.mc.forEach(function(q) { pool.push(Object.assign({ qt: 'mc' }, q)); });
+    if (useID) BANK.id.forEach(function(q) { pool.push(Object.assign({ qt: 'id' }, q)); });
+    if (useOdd) BANK.odd.forEach(function(q) { pool.push(Object.assign({ qt: 'odd' }, q)); });
+    if (useSR) BANK.sr.forEach(function(q) { pool.push(Object.assign({ qt: 'sr' }, q)); });
+    if (ptrVal !== 'all') {
+      const pNum = parseInt(ptrVal, 10);
+      pool = pool.filter(function(q) { return q.t === pNum; });
+    }
+
+    if (pool.length === 0) {
+      notice.textContent = 'No questions match your current filters. Please select at least one Question Type.';
+      notice.classList.remove('hidden');
+      return;
+    }
+    notice.classList.add('hidden');
+
+    qzSession++;
+    qzItems = shuffle(pool).slice(0, Math.min(count, pool.length));
+    qzState = { ans: {}, chk: {}, ov: {}, srPts: {} };
+    document.getElementById('quiz-session-lbl').textContent = 'Quiz Session #' + qzSession + ' (' + qzItems.length + ' items)';
+    document.getElementById('quiz-results').classList.add('hidden');
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const instant = document.getElementById('qf-mode').value === 'instant';
+    let html = '';
+
+    qzItems.forEach(function(q, i) {
+      const chk = !!qzState.chk[q.id];
+      const ans = qzState.ans[q.id];
+      const lbl = q.qt === 'mc' ? 'MC (1 pt)' : q.qt === 'id' ? 'ID (1 pt)' : q.qt === 'odd' ? 'Odd One Out (1 pt)' : 'Short Resp (5 pts)';
+      let cCls = '';
+      if (chk) {
+        if (q.qt === 'mc' || q.qt === 'odd') cCls = (ans === q.a) ? 'correct' : 'incorrect';
+        else if (q.qt === 'id') cCls = isIdMatch(q, ans, qzState.ov[q.id]) ? 'correct' : 'incorrect';
+      }
+
+      html += '<div class="q-card ' + cCls + '" style="background:#fff;"><div class="q-top"><p class="q-text">' + (i + 1) + '. ' + escHtml(q.q) + '</p><span class="q-tag">' + lbl + ' &bull; P' + q.t + '</span></div>';
+
+      if (q.qt === 'mc') {
+        html += '<div class="opt-list">';
+        q.o.forEach(function(opt, oi) {
+          let bCls = '';
+          if (chk) { if (oi === q.a) bCls = 'ans-ok'; else if (ans === oi) bCls = 'ans-bad'; }
+          else if (ans === oi) bCls = 'selected';
+          html += '<button type="button" class="opt-btn ' + bCls + '" data-qz-opt="' + q.id + '" data-idx="' + oi + '"' + (chk ? ' disabled' : '') + '><strong>' + String.fromCharCode(65 + oi) + '.</strong><span>' + escHtml(opt) + '</span></button>';
+        });
+        html += '</div>';
+        if (chk) html += '<div class="fb-box"><strong style="color:' + (ans === q.a ? 'var(--emerald-700)' : 'var(--rose-700)') + ';">' + (ans === q.a ? 'Correct! ' : 'Incorrect. ') + '</strong>' + escHtml(q.e) + '</div>';
+      } else if (q.qt === 'id') {
+        const ok = isIdMatch(q, ans, qzState.ov[q.id]);
+        html += '<input type="text" class="text-in" data-qz-text="' + q.id + '" value="' + escHtml(ans || '') + '" placeholder="Type your answer..."' + (chk ? ' disabled' : '') + '>';
+        if (chk) {
+          html += '<div class="fb-box"><div class="row" style="justify-content:space-between;margin-bottom:0.3rem;"><span><strong style="color:' + (ok ? 'var(--emerald-700)' : 'var(--rose-700)') + ';">' + (ok ? 'Correct!' : 'Incorrect.') + '</strong> Answer: <strong>' + escHtml(q.c) + '</strong></span>';
+          if (!ok) html += '<button type="button" class="btn btn-dark btn-sm" data-qz-ov="' + q.id + '">Override as Correct</button>';
+          html += '</div><div>' + escHtml(q.e) + '</div></div>';
+        }
+      } else if (q.qt === 'odd') {
+        html += '<div class="odd-grid">';
+        q.items.forEach(function(it, ii) {
+          let bCls = '';
+          if (chk) { if (ii === q.a) bCls = 'ans-ok'; else if (ans === ii) bCls = 'ans-bad'; }
+          else if (ans === ii) bCls = 'selected';
+          html += '<button type="button" class="opt-btn ' + bCls + '" data-qz-opt="' + q.id + '" data-idx="' + ii + '"' + (chk ? ' disabled' : '') + '><strong>' + String.fromCharCode(65 + ii) + '.</strong><span>' + escHtml(it) + '</span></button>';
+        });
+        html += '</div>';
+        if (chk) html += '<div class="fb-box"><strong style="color:' + (ans === q.a ? 'var(--emerald-700)' : 'var(--rose-700)') + ';">' + (ans === q.a ? 'Correct! ' : 'Incorrect. ') + '</strong>' + escHtml(q.e) + '</div>';
+      } else if (q.qt === 'sr') {
+        const pts = qzState.srPts[q.id] !== undefined ? qzState.srPts[q.id] : 0;
+        html += '<textarea class="area-in" data-qz-text="' + q.id + '" placeholder="Write your explanation..."' + (chk ? ' disabled' : '') + '>' + escHtml(ans || '') + '</textarea>';
+        if (chk) {
+          html += '<div class="fb-box"><div style="margin-bottom:0.4rem;"><strong style="color:var(--indigo-600);">Model Answer:</strong> ' + escHtml(q.model) + '</div><div class="sr-bar"><strong style="font-size:0.78rem;">Self-Score (' + pts + '/5):</strong>';
+          for (let p = 0; p <= 5; p++) {
+            html += '<button type="button" class="sr-pt ' + (pts === p ? 'active' : '') + '" data-qz-srpt="' + q.id + '" data-pts="' + p + '">' + p + '</button>';
+          }
+          html += '</div></div>';
+        }
+      }
+
+      if (instant && !chk) {
+        html += '<div style="margin-top:0.65rem;"><button type="button" class="btn btn-dark btn-sm" data-qz-check="' + q.id + '">Check Answer</button></div>';
+      }
+      html += '</div>';
+    });
+
+    document.getElementById('quiz-mount').innerHTML = html;
+  }
+
+  function updateQuizScore() {
+    let earned = 0, max = 0;
+    qzItems.forEach(function(q) {
+      if (q.qt === 'mc' || q.qt === 'odd') { max += 1; if (qzState.ans[q.id] === q.a) earned += 1; }
+      else if (q.qt === 'id') { max += 1; if (isIdMatch(q, qzState.ans[q.id], qzState.ov[q.id])) earned += 1; }
+      else if (q.qt === 'sr') { max += 5; earned += (qzState.srPts[q.id] || 0); }
+    });
+    const pct = max > 0 ? Math.round((earned / max) * 100) : 0;
+    document.getElementById('qz-score').textContent = earned + ' / ' + max;
+    document.getElementById('qz-pct').textContent = pct + '%';
+    document.getElementById('quiz-results').classList.remove('hidden');
+  }
+
+  function submitAllQuiz() {
+    qzItems.forEach(function(q) {
+      qzState.chk[q.id] = true;
+      if (q.qt === 'sr' && qzState.srPts[q.id] === undefined) {
+        const len = (qzState.ans[q.id] || '').trim().length;
+        qzState.srPts[q.id] = len >= 120 ? 4 : (len >= 40 ? 2 : 0);
+      }
+    });
+    renderQuiz();
+    updateQuizScore();
+    jumpToSection('quiz-results');
+  }
+
+  /* =========================================================================
+     6. VIDEO GUIDES ENGINE (29-VIDEO PLAYLIST + STUDY NOTES)
+     ========================================================================= */
+  let vidIdx = 0;
+  let vidModFilter = 'all';
+  let watchedSet = {};
+
+  function loadVideos() {
+    try {
+      const raw = SafeStorage.get('q2_micro_watched_v2');
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) arr.forEach(function(id) { watchedSet[id] = true; });
+      }
+    } catch (e) {}
+
+    const savedNotes = SafeStorage.get('q2_micro_notes_v2');
+    if (savedNotes !== null) {
+      document.getElementById('study-notes').value = savedNotes;
+    }
+    selectVideo(0, false);
+    updateWatchedBar();
+  }
+
+  function saveWatched() {
+    try { SafeStorage.set('q2_micro_watched_v2', JSON.stringify(Object.keys(watchedSet))); } catch (e) {}
+  }
+
+  function selectVideo(idx, scrollMobile) {
+    if (idx < 0 || idx >= VIDEOS.length) return;
+    vidIdx = idx;
+    const v = VIDEOS[idx];
+    document.getElementById('vid-badge-num').textContent = 'Video ' + v.num + ' of ' + VIDEOS.length;
+    document.getElementById('vid-badge-mod').textContent = 'Module ' + v.mod + ' \u2022 Pointer ' + v.ptr;
+    document.getElementById('vid-title').textContent = v.title;
+    document.getElementById('vid-iframe').src = 'https://drive.google.com/file/d/' + v.id + '/preview';
+    document.getElementById('btn-vid-drive').href = 'https://drive.google.com/file/d/' + v.id + '/view';
+    document.getElementById('btn-vid-prev').disabled = (idx === 0);
+    document.getElementById('btn-vid-next').disabled = (idx === VIDEOS.length - 1);
+    updateWatchBtn();
+    renderPlaylist();
+    if (scrollMobile && window.innerWidth <= 960) {
+      jumpToSection('vid-player-card');
+    }
+  }
+
+  function updateWatchBtn() {
+    const v = VIDEOS[vidIdx];
+    const done = !!watchedSet[v.id];
+    const btn = document.getElementById('btn-vid-watch');
+    btn.textContent = done ? 'Watched \u2713' : 'Mark as Watched';
+    btn.className = done ? 'btn btn-primary btn-sm' : 'btn btn-teal btn-sm';
+  }
+
+  function updateWatchedBar() {
+    const c = Object.keys(watchedSet).length;
+    const pct = Math.round((c / VIDEOS.length) * 100);
+    document.getElementById('vid-watched-lbl').textContent = c + ' / ' + VIDEOS.length + ' Videos Watched';
+    document.getElementById('vid-watched-fill').style.width = pct + '%';
+  }
+
+  function renderPlaylist() {
+    const list = vidModFilter === 'all' ? VIDEOS : VIDEOS.filter(function(v) { return String(v.mod) === String(vidModFilter); });
+    document.getElementById('pl-count').textContent = list.length + ' video' + (list.length === 1 ? '' : 's');
+    let html = '';
+    list.forEach(function(v) {
+      const gIdx = v.num - 1;
+      const act = (gIdx === vidIdx);
+      const w = !!watchedSet[v.id];
+      html += '<button type="button" class="pl-item ' + (act ? 'active ' : '') + (w ? 'watched' : '') + '" data-vid-idx="' + gIdx + '">'
+        + '<span class="pl-num">' + (w ? '\u2713' : v.num) + '</span>'
+        + '<span><div class="pl-title">Video ' + v.num + ': ' + escHtml(v.title) + '</div>'
+        + '<div class="pl-meta">Module ' + v.mod + ' &bull; Pointer ' + v.ptr + '</div></span></button>';
+    });
+    document.getElementById('playlist-mount').innerHTML = html;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('notes-toast');
+    el.textContent = msg;
+    clearTimeout(window._ntTimer);
+    window._ntTimer = setTimeout(function() { el.textContent = ''; }, 1800);
+  }
+
+  /* =========================================================================
+     7. BOOTSTRAP & CLEAN EVENT DELEGATION (Tab Navigation Initialized FIRST)
+     ========================================================================= */
+  document.addEventListener('DOMContentLoaded', function() {
+    // STEP A: Initialize Tab Navigation FIRST inside try/catch so tabs NEVER freeze
+    try {
+      document.getElementById('main-nav').addEventListener('click', function(e) {
+        const btn = e.target.closest('.nav-btn[data-tab]');
+        if (btn) switchTab(btn.getAttribute('data-tab'));
+      });
+    } catch (err) {}
+
+    // STEP B: Review Tab Controls
+    try {
+      document.getElementById('toc-select').addEventListener('change', function() { jumpToSection(this.value); });
+      document.getElementById('btn-print-pdf').addEventListener('click', function() { window.print(); });
+    } catch (err) {}
+
+    // STEP C: Exam Tab Controls & Delegation
+    try {
+      document.getElementById('btn-new-exam').addEventListener('click', generateNewExam);
+      document.getElementById('btn-retake-exam').addEventListener('click', generateNewExam);
+      document.getElementById('btn-submit-exam').addEventListener('click', submitExam);
+
+      document.getElementById('panel-exam').addEventListener('click', function(e) {
+        const jBtn = e.target.closest('[data-jump]');
+        if (jBtn) { jumpToSection(jBtn.getAttribute('data-jump')); return; }
+
+        const mcBtn = e.target.closest('[data-ex-mc]');
+        if (mcBtn && !exState.sub) {
+          exState.mc[mcBtn.getAttribute('data-ex-mc')] = parseInt(mcBtn.getAttribute('data-idx'), 10);
+          updateExamProgress(); renderExam(); return;
+        }
+        const oddBtn = e.target.closest('[data-ex-odd]');
+        if (oddBtn && !exState.sub) {
+          exState.odd[oddBtn.getAttribute('data-ex-odd')] = parseInt(oddBtn.getAttribute('data-idx'), 10);
+          updateExamProgress(); renderExam(); return;
+        }
+        const ovBtn = e.target.closest('[data-ex-ov]');
+        if (ovBtn) {
+          exState.idOv[ovBtn.getAttribute('data-ex-ov')] = true;
+          calcExamScore(); renderExam(); return;
+        }
+        const srBtn = e.target.closest('[data-ex-srpt]');
+        if (srBtn) {
+          exState.srPts[srBtn.getAttribute('data-ex-srpt')] = parseInt(srBtn.getAttribute('data-pts'), 10);
+          calcExamScore(); renderExam(); return;
+        }
+      });
+
+      document.getElementById('exam-mount').addEventListener('input', function(e) {
+        const idIn = e.target.closest('[data-ex-id]');
+        if (idIn) { exState.id[idIn.getAttribute('data-ex-id')] = idIn.value; updateExamProgress(); return; }
+        const srIn = e.target.closest('[data-ex-sr]');
+        if (srIn) { exState.sr[srIn.getAttribute('data-ex-sr')] = srIn.value; updateExamProgress(); return; }
+      });
+
+      generateNewExam();
+    } catch (err) {}
+
+    // STEP D: Quiz Tab Controls & Delegation
+    try {
+      document.getElementById('btn-new-quiz').addEventListener('click', generateNewQuiz);
+      document.getElementById('btn-retry-quiz').addEventListener('click', generateNewQuiz);
+      document.getElementById('btn-submit-quiz').addEventListener('click', submitAllQuiz);
+      document.getElementById('qf-mode').addEventListener('change', renderQuiz);
+
+      document.getElementById('quiz-mount').addEventListener('click', function(e) {
+        const optBtn = e.target.closest('[data-qz-opt]');
+        if (optBtn) {
+          const qid = optBtn.getAttribute('data-qz-opt');
+          if (!qzState.chk[qid]) {
+            qzState.ans[qid] = parseInt(optBtn.getAttribute('data-idx'), 10);
+            renderQuiz();
+          }
+          return;
+        }
+        const chkBtn = e.target.closest('[data-qz-check]');
+        if (chkBtn) {
+          const qid = chkBtn.getAttribute('data-qz-check');
+          qzState.chk[qid] = true;
+          const q = qzItems.find(function(x) { return x.id === qid; });
+          if (q && q.qt === 'sr' && qzState.srPts[qid] === undefined) {
+            const len = (qzState.ans[qid] || '').trim().length;
+            qzState.srPts[qid] = len >= 120 ? 4 : (len >= 40 ? 2 : 0);
+          }
+          renderQuiz();
+          if (qzItems.every(function(x) { return !!qzState.chk[x.id]; })) updateQuizScore();
+          return;
+        }
+        const ovBtn = e.target.closest('[data-qz-ov]');
+        if (ovBtn) {
+          qzState.ov[ovBtn.getAttribute('data-qz-ov')] = true;
+          renderQuiz(); updateQuizScore(); return;
+        }
+        const srBtn = e.target.closest('[data-qz-srpt]');
+        if (srBtn) {
+          qzState.srPts[srBtn.getAttribute('data-qz-srpt')] = parseInt(srBtn.getAttribute('data-pts'), 10);
+          renderQuiz(); updateQuizScore(); return;
+        }
+      });
+
+      document.getElementById('quiz-mount').addEventListener('input', function(e) {
+        const tIn = e.target.closest('[data-qz-text]');
+        if (tIn) qzState.ans[tIn.getAttribute('data-qz-text')] = tIn.value;
+      });
+
+      generateNewQuiz();
+    } catch (err) {}
+
+    // STEP E: Video Guides Controls & Delegation
+    try {
+      document.getElementById('mod-filter-bar').addEventListener('click', function(e) {
+        const p = e.target.closest('.pill-btn[data-mod]');
+        if (!p) return;
+        vidModFilter = p.getAttribute('data-mod');
+        document.querySelectorAll('#mod-filter-bar .pill-btn').forEach(function(b) {
+          b.classList.toggle('active', b === p);
+        });
+        renderPlaylist();
+      });
+
+      document.getElementById('playlist-mount').addEventListener('click', function(e) {
+        const item = e.target.closest('.pl-item[data-vid-idx]');
+        if (item) selectVideo(parseInt(item.getAttribute('data-vid-idx'), 10), true);
+      });
+
+      document.getElementById('btn-vid-prev').addEventListener('click', function() { selectVideo(vidIdx - 1, false); });
+      document.getElementById('btn-vid-next').addEventListener('click', function() { selectVideo(vidIdx + 1, false); });
+      document.getElementById('btn-vid-watch').addEventListener('click', function() {
+        const id = VIDEOS[vidIdx].id;
+        if (watchedSet[id]) delete watchedSet[id];
+        else watchedSet[id] = true;
+        saveWatched(); updateWatchBtn(); updateWatchedBar(); renderPlaylist();
+      });
+      document.getElementById('btn-vid-review').addEventListener('click', function() {
+        const ptr = VIDEOS[vidIdx].ptr;
+        switchTab('review');
+        setTimeout(function() { jumpToSection('p' + ptr); }, 50);
+      });
+      document.getElementById('btn-vid-quiz').addEventListener('click', function() {
+        document.getElementById('qf-ptr').value = String(VIDEOS[vidIdx].ptr);
+        switchTab('quiz');
+        generateNewQuiz();
+      });
+
+      document.getElementById('study-notes').addEventListener('input', function() {
+        SafeStorage.set('q2_micro_notes_v2', this.value);
+        showToast('Saved');
+      });
+      document.getElementById('btn-notes-copy').addEventListener('click', function() {
+        const area = document.getElementById('study-notes');
+        area.select();
+        try { document.execCommand('copy'); showToast('Copied!'); } catch (e) { showToast('Select & copy manually'); }
+      });
+      document.getElementById('btn-notes-clear').addEventListener('click', function() {
+        document.getElementById('study-notes').value = '';
+        SafeStorage.set('q2_micro_notes_v2', '');
+        showToast('Cleared');
+      });
+
+      loadVideos();
+    } catch (err) {}
+  });
+})();
+</script>
+</body>
+</html>
